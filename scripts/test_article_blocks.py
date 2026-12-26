@@ -20,6 +20,10 @@ with tempfile.TemporaryDirectory() as td:
     assert [b['text'] for b in blocks]==['Paragraph one','','Paragraph two']
     assert blocks[1]['image']=='images/uploads/test.png' and blocks[1]['caption']=='Image caption'
     assert entries['legacy']['body']=='Existing text' and entries['legacy']['content_blocks']==[]
+    (root/'articles/2026-12-25-测试.json').write_text(json.dumps({**common,'category':'Food & Dining','title':'测试','body':'Example'}),encoding='utf-8')
+    subprocess.run([sys.executable,str(root/'scripts/build.py')],check=True)
+    snapshot=json.loads((root/'assets/published-content.json').read_text(encoding='utf-8'))
+    assert any(a['id']=='2026-12-25-测试' and a['category']=='Food & Dining' for a in snapshot['articles'])
     article['content_blocks'][1]['image']='https://example.com/untrusted.png'
     (root/'articles/inline.json').write_text(json.dumps(article),encoding='utf-8')
     bad=subprocess.run([sys.executable,str(root/'scripts/build.py')],capture_output=True,text=True)

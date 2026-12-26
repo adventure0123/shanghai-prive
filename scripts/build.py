@@ -58,6 +58,9 @@ for file in sorted((ROOT/'articles').glob('*.json')):
     entries.append(dict(id=file.stem,title=d['title'],category=d['category'],intro=d['intro'],body=body,content_blocks=blocks,date=d['date'],featured=bool(d.get('featured')),sample=bool(d.get('sample')),image=image_path(d.get('image')),gallery=[dict(image=image_path(x['image']),caption=str(x.get('caption',''))) for x in (d.get('gallery') or [])]))
 entries.sort(key=lambda e:(e['date'],e['id']), reverse=True)
 (ROOT/'assets/articles.generated.js').write_text('window.SHANGHAI_ARTICLES = '+json.dumps(entries,ensure_ascii=True)+';\n',encoding='utf-8')
+# Published snapshot contains the same public-only data as the generated JS files.
+snapshot={'sections':section_data,'articles':entries}
+(ROOT/'assets/published-content.json').write_text(json.dumps(snapshot,ensure_ascii=True,separators=(',',':')),encoding='utf-8')
 if '--dist' in sys.argv:
     dist=ROOT/'dist'
     if dist.exists(): shutil.rmtree(dist)
@@ -65,7 +68,13 @@ if '--dist' in sys.argv:
     for f in ('index.html','robots.txt','content-studio.html'): shutil.copy2(ROOT/f,dist/f)
     for d in ('admin','assets','images'): shutil.copytree(ROOT/d,dist/d)
     # Preview page is derived from the exact deployed site HTML, never a second design.
-    public_html=(dist/'index.html').read_text(encoding='utf-8')
+    def version_content(html):
+        for asset in ('site-content.generated.js','articles.generated.js'):
+            content_version=hashlib.sha256((dist/'assets'/asset).read_bytes()).hexdigest()[:16]
+            html=re.sub(re.escape(asset)+r'\?v=[^"]+',lambda m:f'{asset}?v={content_version}',html)
+        return html
+    public_html=version_content((dist/'index.html').read_text(encoding='utf-8'))
+    (dist/'index.html').write_text(public_html,encoding='utf-8')
     if '</body>' not in public_html: raise ValueError('Missing public page body')
     (dist/'preview-site.html').write_text(public_html.replace('</body>','<script src="assets/preview-site.js?v=326"></script></body>'),encoding='utf-8')
     # Version the config and admin entry together so cached CMS assets cannot load an old schema.
@@ -78,13 +87,11 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in cms: raise ValueError('Missing CMS config link')
     cms=cms.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=326"')
-    (admin/'cms.html').write_text(cms,encoding='utf-8')
+        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=328"')
+    (admin/'cms.html').write_text(version_content(cms),encoding='utf-8')
     # All public admin URLs use one persistent workspace. The CMS is embedded separately.
     html=(admin/'index.html').read_text(encoding='utf-8')
-    for asset in ('site-content.generated.js','articles.generated.js'):
-        content_version=hashlib.sha256((dist/'assets'/asset).read_bytes()).hexdigest()[:16]
-        html=html.replace(f'{asset}?v=327',f'{asset}?v={content_version}')
+    html=version_content(html)
     (admin/'index.html').write_text(html,encoding='utf-8')
     for alias in ('editor.html','map.html'):
         (admin/alias).write_text(html,encoding='utf-8')

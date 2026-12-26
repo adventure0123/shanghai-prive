@@ -50,7 +50,7 @@
    const switcher=node('nav',null,'topic-switcher actions');
    R.topics.forEach(([name],n)=>{const a=buttonLink(name,R.topic(n),n===i);switcher.append(a)});panel.append(switcher);
    const head=node('div',null,'topic-head'),desc=node('div');desc.append(node('small','SHANGHAI INSIDER / '+cn),node('h2',title),node('p',data.intro||''));head.append(desc);
-   const acts=node('div',null,'actions');acts.append(buttonLink('＋ 新增'+cn+'文章',R.newArticle(i),true),buttonLink('编辑栏目卡片及专题标题',R.entry('categories','category_'+i)),external('查看真实专题页面 ↗','../#insider/'+i));head.append(acts);panel.append(head);
+   const acts=node('div',null,'actions');acts.append(buttonLink('＋ 新增'+cn+'文章',R.newArticle(i),true),buttonLink('编辑栏目卡片及专题标题',R.entry('categories','category_'+i)),external('查看真实专题页面 ↗','../#insider/'+i));const reload=node('button','刷新已发布内容','topic-refresh');reload.type='button';reload.onclick=async()=>{reload.disabled=true;reload.textContent='正在刷新…';if(window.SHANGHAI_REFRESH)await window.SHANGHAI_REFRESH();if(reload.isConnected){reload.disabled=false;reload.textContent='刷新已发布内容';}};acts.append(reload);head.append(acts);panel.append(head);
    const cols=node('div',null,'topic-columns'),left=node('section',null,'topic-list'),right=node('section',null,'topic-live');
    const listHeading=node('div',null,'topic-list-head');listHeading.append(node('h3','已发布文章 · '+list.length+' 篇'),node('p','下列顺序与官网专题默认排序一致。未发布草稿请在审核发布中查看。'));
    const search=node('input');search.type='search';search.placeholder='搜索本栏目文章';search.setAttribute('aria-label','搜索本栏目文章');listHeading.append(search);left.append(listHeading);
@@ -90,6 +90,13 @@
  }
  reopen.onclick=()=>{if(last&&!last.startsWith('/topics/'))position(last,true)};
  resume.onclick=()=>{if(last)location.hash=last};
+ window.addEventListener('shanghai:published',()=>{
+   articles=window.SHANGHAI_ARTICLES||[];
+   sections=window.SHANGHAI_CONTENT||{};
+   sidebarContent();
+   const route=R.normalize(location.hash);
+   if(route){activeTopic=currentTopic(route);updateSelection(route);if(route.startsWith('/topics/'))renderTopic(activeTopic);}
+ });
  sidebarContent();
  window.addEventListener('hashchange',render);
  render();

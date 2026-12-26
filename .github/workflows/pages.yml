@@ -20,6 +20,7 @@ jobs:
       - run: node scripts/test_studio_routes.js
       - run: node scripts/test_preview_images.js
       - run: node scripts/test_live_preview.js
+      - run: node scripts/test_content_refresh.js
       - name: Check JavaScript syntax
         run: |
           node --check assets/site.js

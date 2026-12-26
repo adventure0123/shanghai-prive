@@ -26,7 +26,7 @@ window.registerStudioPreviews=function(){
  function entryId(entry){
    const path=str(read(entry,'path')),slug=str(read(entry,'slug'));
    const id=(path.match(/(?:^|\/)articles\/([^/]+)\.json$/)?.[1]||slug||'studio-draft');
-   return /^[a-zA-Z0-9_.-]+$/.test(id)?id:'studio-draft';
+   return id&&id.length<=240&&!/[\/\\?#\u0000-\u001f\u007f]/.test(id)&&id!=='.'&&id!=='..'?id:'studio-draft';
  }
  function sectionDraft(name,data,asset){
    const original=published[name]||{},out={};

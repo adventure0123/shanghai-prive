@@ -22,3 +22,14 @@ window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#story/studio-draft',draft:{k
 assert.ok(main.innerHTML.includes('Draft story')&&main.innerHTML.includes('Inline image text')&&main.innerHTML.includes('images/uploads/new.webp'));
 assert.equal(window.SHANGHAI_PREVIEW.apply({route:'https://example.com'}),false);
 console.log('All 21 public sections use identical deployed HTML/rendering; draft overlay, published reset and inline image passed');
+const crypto=require('node:crypto');
+const snapshot=JSON.parse(fs.readFileSync('dist/assets/published-content.json','utf8'));
+for(const asset of ['articles.generated.js','site-content.generated.js']){
+ const hash=crypto.createHash('sha256').update(fs.readFileSync('dist/assets/'+asset)).digest('hex').slice(0,16);
+ for(const file of ['dist/index.html','dist/preview-site.html','dist/admin/index.html','dist/admin/cms.html'])assert.ok(fs.readFileSync(file,'utf8').includes(asset+'?v='+hash),file+' must load content-addressed data');
+}
+assert.equal(snapshot.articles.length,window.SHANGHAI_ARTICLES.filter(a=>a.id!=='studio-draft').length);
+const unicode='2026-12-25-测试';
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#story/'+encodeURIComponent(unicode),draft:{kind:'article',id:unicode,fields:{title:'Unicode title',category:'Food & Dining',intro:'Example',body:'Example body',date:'2026-12-25',image:'',gallery:[]}}});
+assert.ok(main.innerHTML.includes('Unicode title'));
+console.log('Versioned published assets and Unicode article routes passed');
