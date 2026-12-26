@@ -24,6 +24,17 @@ with tempfile.TemporaryDirectory() as td:
     subprocess.run([sys.executable,str(root/'scripts/build.py')],check=True)
     snapshot=json.loads((root/'assets/published-content.json').read_text(encoding='utf-8'))
     assert any(a['id']=='2026-12-25-测试' and a['category']=='Food & Dining' for a in snapshot['articles'])
+    # Deleting a referenced image must not stop the entire deployment.
+    (root/'images/uploads/test.png').unlink()
+    (root/'articles/photo-only.json').write_text(json.dumps({**common,'image':'images/uploads/test.png','content_blocks':[{'image':'images/uploads/test.png'}],'gallery':[{'image':'images/uploads/test.png'}]}),encoding='utf-8')
+    (root/'site-content/service_travel.json').write_text(json.dumps({'image':'images/uploads/test.png','items':[{'title':'Hotel','image':'images/uploads/test.png'}]}),encoding='utf-8')
+    missing=subprocess.run([sys.executable,str(root/'scripts/build.py')],capture_output=True,text=True)
+    assert missing.returncode==0 and 'Missing media file' in missing.stderr
+    snapshot=json.loads((root/'assets/published-content.json').read_text(encoding='utf-8'))
+    photo=next(a for a in snapshot['articles'] if a['id']=='photo-only')
+    assert photo['image']=='' and photo['content_blocks'][0]['image']=='images/media-unavailable.svg'
+    assert photo['gallery'][0]['image']=='images/media-unavailable.svg'
+    assert snapshot['sections']['service_travel']['image']=='' and snapshot['sections']['service_travel']['items'][0]['image']==''
     article['content_blocks'][1]['image']='https://example.com/untrusted.png'
     (root/'articles/inline.json').write_text(json.dumps(article),encoding='utf-8')
     bad=subprocess.run([sys.executable,str(root/'scripts/build.py')],capture_output=True,text=True)

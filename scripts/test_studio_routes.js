@@ -65,3 +65,16 @@ assert.equal(account.loginTarget('/topics/1'),'/collections/articles');
 assert.equal(account.loginTarget('/collections/articles/new?category=Food%20%26%20Dining'),'/collections/articles/new?category=Food%20%26%20Dining');
 assert.equal(account.loginTarget('/workflow'),'/workflow');
 console.log('Explicit login entries and current-editor preservation passed');
+
+const M=require('../admin/preview-media.js'),siteRoot=new URL('https://example.test/shanghai-prive/');
+const pic='images/uploads/img_6930.webp';
+let requested='';
+const blob='blob:https://example.test/draft-image';
+assert.equal(M.resolve('/shanghai-prive/'+pic,path=>{requested=path;return {toString:()=>blob}},siteRoot),blob);
+assert.equal(requested,pic);
+assert.equal(M.resolve(pic,()=>'',siteRoot),new URL(pic,siteRoot).href);
+assert.equal(M.resolve('/shanghai-prive/'+pic,()=>{throw Error('not ready')},siteRoot),new URL(pic,siteRoot).href);
+assert.equal(M.resolve('https://untrusted.example/img.webp',()=>blob,siteRoot),'');
+assert.ok(cms.includes('preview-media.js?v=332'));
+assert.ok(fs.readFileSync('dist/admin/config.yml','utf8').includes('public_folder: images/uploads'));
+console.log('Legacy/new media paths, draft asset resolution and fallback passed');

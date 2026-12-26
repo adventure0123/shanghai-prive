@@ -4,14 +4,17 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = {'Healthcare','Food & Dining','Attractions','Hotels & Stays','Travel Essentials','Local Experiences'}
-def image_path(value):
+def image_path(value, missing=''):
     if not value: return ''
     value = unquote(str(value))
     if value.startswith('/shanghai-prive/'): value = value[len('/shanghai-prive/'):]
     elif value.startswith('/'): value = value[1:]
     p = Path(value)
-    if not value.startswith('images/uploads/') or '..' in p.parts or p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp','.gif','.avif'} or not (ROOT/p).is_file():
+    if not value.startswith('images/uploads/') or '..' in p.parts or p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp','.gif','.avif'}:
         raise ValueError('Invalid or missing local image: '+value)
+    if not (ROOT/p).is_file():
+        print('::warning::Missing media file: '+value+'; using fallback for this build',file=sys.stderr)
+        return missing
     return quote(value,safe='/')
 # Build editable page sections. Keep private editorial notes out of the public output.
 section_data={}
@@ -40,7 +43,7 @@ def article_blocks(d, filename):
             value=item.get(k) or ''
             if not isinstance(value,str): raise ValueError('Invalid '+k+' in '+filename)
             block[k]=value.strip()
-        block['image']=image_path(item.get('image'))
+        block['image']=image_path(item.get('image'),missing='images/media-unavailable.svg')
         if block['heading'] or block['text'] or block['image']:
             out.append(block)
     return out
@@ -55,7 +58,7 @@ for file in sorted((ROOT/'articles').glob('*.json')):
     if not isinstance(body,str): raise ValueError('Invalid article body: '+file.name)
     blocks=article_blocks(d,file.name)
     if not body.strip() and not blocks: raise ValueError('Article needs body text or at least one content block: '+file.name)
-    entries.append(dict(id=file.stem,title=d['title'],category=d['category'],intro=d['intro'],body=body,content_blocks=blocks,date=d['date'],featured=bool(d.get('featured')),sample=bool(d.get('sample')),image=image_path(d.get('image')),gallery=[dict(image=image_path(x['image']),caption=str(x.get('caption',''))) for x in (d.get('gallery') or [])]))
+    entries.append(dict(id=file.stem,title=d['title'],category=d['category'],intro=d['intro'],body=body,content_blocks=blocks,date=d['date'],featured=bool(d.get('featured')),sample=bool(d.get('sample')),image=image_path(d.get('image')),gallery=[dict(image=image_path(x['image'],missing='images/media-unavailable.svg'),caption=str(x.get('caption',''))) for x in (d.get('gallery') or [])]))
 entries.sort(key=lambda e:(e['date'],e['id']), reverse=True)
 (ROOT/'assets/articles.generated.js').write_text('window.SHANGHAI_ARTICLES = '+json.dumps(entries,ensure_ascii=True)+';\n',encoding='utf-8')
 # Published snapshot contains the same public-only data as the generated JS files.
@@ -87,7 +90,7 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in cms: raise ValueError('Missing CMS config link')
     cms=cms.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=330"')
+        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=332"')
     (admin/'cms.html').write_text(version_content(cms),encoding='utf-8')
     # All public admin URLs use one persistent workspace. The CMS is embedded separately.
     html=(admin/'index.html').read_text(encoding='utf-8')

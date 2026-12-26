@@ -19,7 +19,7 @@ display_url: https://adventure0123.github.io/shanghai-prive/
 publish_mode: editorial_workflow
 show_preview_links: false
 media_folder: images/uploads
-public_folder: /shanghai-prive/images/uploads
+public_folder: images/uploads
 media_processing:
   enabled: true
   format:

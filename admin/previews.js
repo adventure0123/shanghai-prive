@@ -11,18 +11,7 @@ window.registerStudioPreviews=function(){
  const arr=v=>Array.isArray(v)?v:[];
  function read(entry,key){try{return typeof entry?.get==='function'?entry.get(key):entry?.[key]}catch{return undefined}}
  function fields(entry){return obj(read(entry,'data'))||{}}
- function photo(value,getAsset){
-   if(typeof value!=='string'||!value)return '';
-   let v=value;
-   try{const a=getAsset&&getAsset(value);if(a&&typeof a.toString==='function'){const resolved=a.toString();if(resolved&&resolved!=='[object Object]')v=resolved}}catch{}
-   try{
-     const u=new URL(v,root);
-     if(u.protocol==='blob:'&&u.origin===root.origin)return u.href;
-     if(/^data:image\/(?:png|jpeg|webp|gif|avif);base64,/i.test(v))return v;
-     if(u.origin===root.origin&&u.pathname.startsWith(root.pathname+'images/uploads/'))return u.href;
-   }catch{}
-   return '';
- }
+ function photo(value,getAsset){return window.StudioMedia.resolve(value,getAsset,root)}
  function entryId(entry){
    const path=str(read(entry,'path')),slug=str(read(entry,'slug'));
    const id=(path.match(/(?:^|\/)articles\/([^/]+)\.json$/)?.[1]||slug||'studio-draft');
