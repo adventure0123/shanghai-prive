@@ -600,10 +600,26 @@ collections:
           - {label: '旅行指南', value: 'Travel Essentials'}
           - {label: '本地体验', value: 'Local Experiences'}
       - {label: 英文摘要（列表卡片及详情页简介）, name: intro, widget: text}
-      - {label: 英文正文（文章详情页，段落间空一行）, name: body, widget: text}
+      - label: 正文开头（可选，保留原有正文）
+        name: body
+        widget: text
+        required: false
+        hint: '旧文章原正文在此保留，显示在下方图文区块之前。新文章建议直接使用下面的图文区块，可自由安排文字和图片。'
+      - label: 正文图文区块（按显示顺序添加）
+        name: content_blocks
+        widget: list
+        required: false
+        label_singular: 图文区块
+        summary: '{{fields.heading}} {{fields.text}}'
+        hint: '点击添加图文区块，可只写文字、只上传图片，或添加小标题加图文。上下拖动改变顺序；每个区块先显示小标题和文字，再显示图片和图注。'
+        fields:
+          - {label: 英文小标题（可选）, name: heading, widget: string, required: false}
+          - {label: 英文段落（可选）, name: text, widget: text, required: false, hint: '可写多段，段落之间留一空行。'}
+          - {label: 正文插图（可选）, name: image, widget: image, required: false, choose_url: false, hint: '上传或选择媒体库照片；请仅使用有权公开、不含私人或患者信息的图片。'}
+          - {label: 英文图片说明（可选）, name: caption, widget: string, required: false}
       - {label: 日期, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD'}
       - {label: 封面照片（列表及详情页顶部）, name: image, widget: image, required: false, choose_url: false, hint: '请选择有权公开的原创照片，不得包含患者、私人资料或未经许可的人像。请使用 JPEG、PNG 或 WebP，检查并移除位置等隐私信息。'}
-      - label: 更多照片（文章正文下方相册）
+      - label: 文末相册（可选，非正文插图）
         name: gallery
         widget: list
         required: false

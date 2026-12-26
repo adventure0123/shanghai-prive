@@ -29,14 +29,33 @@ for file in sorted((ROOT/'site-content').glob('*.json')):
             item['related_articles']=list(dict.fromkeys(refs))
     section_data[file.stem]=d
 (ROOT/'assets/site-content.generated.js').write_text('window.SHANGHAI_CONTENT = '+json.dumps(section_data,ensure_ascii=True)+';\n',encoding='utf-8')
+def article_blocks(d, filename):
+    raw=d.get('content_blocks') or []
+    if not isinstance(raw,list): raise ValueError('Invalid article blocks: '+filename)
+    out=[]
+    for item in raw:
+        if not isinstance(item,dict): raise ValueError('Invalid article block: '+filename)
+        block={}
+        for k in ('heading','text','caption'):
+            value=item.get(k) or ''
+            if not isinstance(value,str): raise ValueError('Invalid '+k+' in '+filename)
+            block[k]=value.strip()
+        block['image']=image_path(item.get('image'))
+        if block['heading'] or block['text'] or block['image']:
+            out.append(block)
+    return out
 entries=[]
 for file in sorted((ROOT/'articles').glob('*.json')):
     d=json.loads(file.read_text(encoding='utf-8'))
     if d['category'] not in CATEGORIES: raise ValueError('Invalid category: '+file.name)
-    for k in ('title','intro','body','date'):
+    for k in ('title','intro','date'):
         if not isinstance(d[k],str) or not d[k].strip(): raise ValueError(f'{file.name}: missing {k}')
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d['date']): raise ValueError('Invalid date: '+file.name)
-    entries.append(dict(id=file.stem,title=d['title'],category=d['category'],intro=d['intro'],body=d['body'],date=d['date'],featured=bool(d.get('featured')),sample=bool(d.get('sample')),image=image_path(d.get('image')),gallery=[dict(image=image_path(x['image']),caption=str(x.get('caption',''))) for x in (d.get('gallery') or [])]))
+    body=d.get('body') or ''
+    if not isinstance(body,str): raise ValueError('Invalid article body: '+file.name)
+    blocks=article_blocks(d,file.name)
+    if not body.strip() and not blocks: raise ValueError('Article needs body text or at least one content block: '+file.name)
+    entries.append(dict(id=file.stem,title=d['title'],category=d['category'],intro=d['intro'],body=body,content_blocks=blocks,date=d['date'],featured=bool(d.get('featured')),sample=bool(d.get('sample')),image=image_path(d.get('image')),gallery=[dict(image=image_path(x['image']),caption=str(x.get('caption',''))) for x in (d.get('gallery') or [])]))
 entries.sort(key=lambda e:(e['date'],e['id']), reverse=True)
 (ROOT/'assets/articles.generated.js').write_text('window.SHANGHAI_ARTICLES = '+json.dumps(entries,ensure_ascii=True)+';\n',encoding='utf-8')
 if '--dist' in sys.argv:
@@ -55,7 +74,7 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in html: raise ValueError('Missing CMS config link')
     html=html.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        html=html.replace(f'src="{asset}"',f'src="{asset}?v=322"')
+        html=html.replace(f'src="{asset}"',f'src="{asset}?v=323"')
     (admin/'index.html').write_text(html,encoding='utf-8')
     (admin/'editor.html').write_text(html,encoding='utf-8')
     for name in ('homepage','services','categories','articles','pages','shared'):
