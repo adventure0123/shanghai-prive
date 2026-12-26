@@ -1,0 +1,31 @@
+{
+  "eyebrow": "01 / HEALTH",
+  "title": "Healthcare Experience",
+  "intro": "Appointment coordination, professional interpretation and assistance navigating Shanghai’s healthcare system.",
+  "image": "",
+  "section_title": "Designed Around You",
+  "items": [
+    {
+      "title": "Appointment coordination",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Qualified medical interpretation",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Health checkup coordination",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Non-clinical visit accompaniment",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Document organization",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    }
+  ],
+  "card_button": "DISCOVER MORE →",
+  "button": "REQUEST INFORMATION"
+}

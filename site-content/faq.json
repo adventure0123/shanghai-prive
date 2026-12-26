@@ -1,0 +1,21 @@
+{
+  "title": "Frequently Asked Questions",
+  "items": [
+    {
+      "title": "Are you a medical provider?",
+      "description": "No. This concept offers non-medical coordination only."
+    },
+    {
+      "title": "Are medical fees included?",
+      "description": "No. Medical and third-party fees are separate."
+    },
+    {
+      "title": "Can I combine care and sightseeing?",
+      "description": "Subject to clinician advice and suitability."
+    },
+    {
+      "title": "Can I book now?",
+      "description": "No. This is a demonstration."
+    }
+  ]
+}

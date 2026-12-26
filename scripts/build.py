@@ -13,6 +13,14 @@ def image_path(value):
     if not value.startswith('images/uploads/') or '..' in p.parts or p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp','.gif','.avif'} or not (ROOT/p).is_file():
         raise ValueError('Invalid or missing local image: '+value)
     return quote(value,safe='/')
+# Build editable page sections. Keep private editorial notes out of the public output.
+section_data={}
+for file in sorted((ROOT/'site-content').glob('*.json')):
+    d=json.loads(file.read_text(encoding='utf-8'))
+    if not isinstance(d,dict): raise ValueError('Invalid section: '+file.name)
+    if 'image' in d: d['image']=image_path(d['image'])
+    section_data[file.stem]=d
+(ROOT/'assets/site-content.generated.js').write_text('window.SHANGHAI_CONTENT = '+json.dumps(section_data,ensure_ascii=True)+';\n',encoding='utf-8')
 entries=[]
 for file in sorted((ROOT/'articles').glob('*.json')):
     d=json.loads(file.read_text(encoding='utf-8'))

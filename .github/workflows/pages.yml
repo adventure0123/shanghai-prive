@@ -16,6 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/build.py --dist
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/site.js
+          node --check assets/site-content.generated.js
+          node --check admin/previews.js
+          node --check admin/map.js
+          node --check admin/sections.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

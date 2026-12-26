@@ -1,0 +1,22 @@
+{
+  "title": "Curated Experiences",
+  "intro": "Flexible service concepts for different journeys.",
+  "items": [
+    {
+      "title": "Healthcare Day",
+      "price": "$399",
+      "description": "One-day coordination"
+    },
+    {
+      "title": "Shanghai Discovery",
+      "price": "$999",
+      "description": "Three-day planning"
+    },
+    {
+      "title": "Bespoke Journey",
+      "price": "Custom",
+      "description": "Personalized itinerary"
+    }
+  ],
+  "button": "INQUIRE"
+}

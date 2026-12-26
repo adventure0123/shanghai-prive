@@ -1,0 +1,24 @@
+window.registerStudioPreviews=function(){
+ const cms=window.CMS,H=window.h;
+ if(!cms||!H||!window.createClass)return;
+ const specs=window.STUDIO_SECTIONS||[];
+ cms.registerPreviewStyle(new URL('preview.css',location.href).href);
+ const make=(s)=>window.createClass({render:function(){
+   const entry=this.props.entry, get=k=>entry.getIn(['data',k]), obj=k=>{const x=get(k);return x&&typeof x.toJS==='function'?x.toJS():x}, arr=k=>Array.isArray(obj(k))?obj(k):[];
+   const pic=(value,caption)=>{if(!value)return H('div',{className:'pv-placeholder'},'未更换图片 · 官网保留参考图');try{return H('figure',{},H('img',{src:this.props.getAsset(value).toString(),alt:caption||''}),caption?H('figcaption',{},caption):null)}catch{return H('div',{className:'pv-placeholder'},'照片预览暂不可用')}};
+   const p=(tag,k,cls)=>get(k)?H(tag,{className:cls||''},String(get(k))):null;
+   const btn=k=>p('span',k,'pv-button');
+   const items=arr('items').map((x,i)=>H('div',{className:'pv-item',key:i},H('h3',{},x.title||''),x.price?H('strong',{},x.price):null,H('p',{},x.description||'')));
+   let visual;
+   if(s.kind==='hero')visual=H('div',{className:'pv-hero'},pic(get('image')),p('div','eyebrow','pv-eyebrow'),H('h1',{},get('title_line1'),H('br'),get('title_line2'),H('br'),H('em',{},get('title_accent'))),p('p','intro'),btn('primary_button'),btn('secondary_button'));
+   else if(s.kind==='strip')visual=H('div',{className:'pv-row'},['one','two','three'].map(k=>H('div',{key:k},get(k))));
+   else if(s.kind==='category')visual=H('div',{className:'pv-card'},pic(get('image')),p('h2','title'),p('p','intro'),btn('button'));
+   else if(s.kind==='article')visual=H('div',{},H('div',{className:'pv-location'},'文章列表卡片'),H('div',{className:'pv-card'},pic(get('image')),p('div','category','pv-eyebrow'),p('h2','title'),p('p','intro')),H('div',{className:'pv-location'},'文章详情页'),H('div',{className:'pv-banner'},p('h1','title'),p('p','intro')),pic(get('image')),p('p','body','pv-body'),H('div',{className:'pv-gallery'},arr('gallery').map((m,i)=>H('div',{key:i},pic(m.image,m.caption)))),H('p',{className:'pv-location'},get('featured')?'已开启首页精选（最多显示三篇，按日期排序）':'未开启首页精选'));
+   else if(s.kind==='service')visual=H('div',{},H('div',{className:'pv-location'},'首页服务卡片'),H('div',{className:'pv-card'},pic(get('image')),p('div','eyebrow','pv-eyebrow'),p('h2','title'),p('p','intro'),btn('card_button')),H('div',{className:'pv-location'},'服务独立页面'),H('div',{className:'pv-banner'},p('h1','title'),p('p','intro')),p('h2','section_title'),items,btn('button'));
+   else if(s.kind==='footer')visual=H('div',{className:'pv-banner'},H('h2',{},'SHANGHAI PRIVÉ'),p('p','slogan'));
+   else visual=H('div',{className:s.kind==='steps'?'pv-hero':'pv-card'},p('div','eyebrow','pv-eyebrow'),p('h1','title'),p('p','intro'),p('h2','section_title'),p('p','body','pv-body'),p('p','location'),p('h3','form_title'),p('h3','featured_title'),p('h3','latest_title'),p('p','page_intro'),p('h3','collection_title'),items,btn('button'));
+   return H('div',{className:'pv-wrap'},H('div',{className:'pv-location'},s.location),visual,H('p',{className:'pv-note'},'局部实时预览 · 排版示意，最终以发布后的官网为准。'));
+ }});
+ specs.forEach(s=>cms.registerPreviewTemplate(s.name,make(s)));
+ cms.registerPreviewTemplate('articles',make({kind:'article',location:'Shanghai Insider · 列表卡片及文章详情页'}));
+};

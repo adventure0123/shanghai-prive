@@ -1,0 +1,27 @@
+{
+  "eyebrow": "02 / DISCOVERY",
+  "title": "Shanghai Experience",
+  "intro": "Discover iconic landmarks, authentic cuisine, historic neighborhoods and cultural experiences.",
+  "image": "",
+  "section_title": "Designed Around You",
+  "items": [
+    {
+      "title": "The historic Bund",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Traditional gardens and heritage",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Culinary discovery",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Personalized city itineraries",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    }
+  ],
+  "card_button": "DISCOVER MORE →",
+  "button": "REQUEST INFORMATION"
+}

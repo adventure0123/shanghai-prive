@@ -1,0 +1,27 @@
+{
+  "eyebrow": "03 / COMFORT",
+  "title": "Premium Concierge",
+  "intro": "Thoughtful assistance with accommodation, transportation and bilingual support.",
+  "image": "",
+  "section_title": "Designed Around You",
+  "items": [
+    {
+      "title": "Hotel coordination",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Airport transfer coordination",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Personalized itineraries",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    },
+    {
+      "title": "Bilingual assistance",
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+    }
+  ],
+  "card_button": "DISCOVER MORE →",
+  "button": "REQUEST INFORMATION"
+}
