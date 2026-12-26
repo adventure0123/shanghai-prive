@@ -17,7 +17,7 @@
  }
  const entry=(group,name)=>normalize('/collections/'+group+'/entries/'+encodeURIComponent(name));
  const collection=group=>normalize('/collections/'+group);
- const cmsURL=route=>{const r=normalize(route);return r?'cms.html?v=325&target='+encodeURIComponent(r)+'#'+r:null};
+ const cmsURL=route=>{const r=normalize(route);return r?'cms.html?v=326&target='+encodeURIComponent(r)+'#'+r:null};
  const shouldRestore=(target,current,ready,interacted,finished)=>Boolean(target&&ready&&!interacted&&!finished&&target!==current&&(current===null||current==='/collections/homepage'));
  return {groups,normalize,entry,collection,cmsURL,shouldRestore};
 });

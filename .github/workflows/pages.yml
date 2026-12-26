@@ -19,6 +19,7 @@ jobs:
       - run: python3 scripts/build.py --dist
       - run: node scripts/test_studio_routes.js
       - run: node scripts/test_preview_images.js
+      - run: node scripts/test_live_preview.js
       - name: Check JavaScript syntax
         run: |
           node --check assets/site.js

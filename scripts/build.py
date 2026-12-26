@@ -64,6 +64,10 @@ if '--dist' in sys.argv:
     dist.mkdir()
     for f in ('index.html','robots.txt','content-studio.html'): shutil.copy2(ROOT/f,dist/f)
     for d in ('admin','assets','images'): shutil.copytree(ROOT/d,dist/d)
+    # Preview page is derived from the exact deployed site HTML, never a second design.
+    public_html=(dist/'index.html').read_text(encoding='utf-8')
+    if '</body>' not in public_html: raise ValueError('Missing public page body')
+    (dist/'preview-site.html').write_text(public_html.replace('</body>','<script src="assets/preview-site.js?v=326"></script></body>'),encoding='utf-8')
     # Version the config and admin entry together so cached CMS assets cannot load an old schema.
     admin=dist/'admin'
     config=(admin/'config.yml').read_bytes()
@@ -74,7 +78,7 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in cms: raise ValueError('Missing CMS config link')
     cms=cms.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=325"')
+        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=326"')
     (admin/'cms.html').write_text(cms,encoding='utf-8')
     # All public admin URLs use one persistent workspace. The CMS is embedded separately.
     html=(admin/'index.html').read_text(encoding='utf-8')

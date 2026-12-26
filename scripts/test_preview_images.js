@@ -12,6 +12,6 @@ assert.equal(I.article('','Healthcare',{category_0:{image:custom}}).src,custom);
 assert.equal(I.article(custom,'Healthcare',{}).src,custom);
 const preview=fs.readFileSync('admin/previews.js','utf8');
 assert.ok(!preview.includes('未更换图片 · 官网保留参考图'));
-assert.ok(preview.includes('heroBackground()')&&preview.includes('cover()'));
+assert.ok(preview.includes('SHANGHAI_PREVIEW')&&preview.includes('preview-site.html'));
 for(const f of ['dist/index.html','dist/admin/cms.html'])assert.ok(fs.readFileSync(f,'utf8').includes('image-defaults.js'));
 console.log('Shared default photos, custom overrides, article covers, local fallbacks and preview wiring passed');

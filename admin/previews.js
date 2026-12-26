@@ -1,39 +1,99 @@
+/* Decap editor preview: use the deployed public page and its original renderer.
+   Changes are passed to a same-origin preview frame only, never saved by preview. */
 window.registerStudioPreviews=function(){
- const cms=window.CMS,H=window.h;
- if(!cms||!H||!window.createClass)return;
- const specs=window.STUDIO_SECTIONS||[];
- cms.registerPreviewStyle(new URL('preview.css?v=325',location.href).href);
- const make=(s)=>window.createClass({render:function(){
-   const entry=this.props.entry, get=k=>entry.getIn(['data',k]), obj=k=>{const x=get(k);return x&&typeof x.toJS==='function'?x.toJS():x}, arr=k=>Array.isArray(obj(k))?obj(k):[];
-   const images=window.SHANGHAI_IMAGES,published=window.SHANGHAI_CONTENT||{};
-   const siteRoot=new URL('../',location.href);
-   const absolute=value=>{if(!value)return '';try{return new URL(String(value),siteRoot).href}catch{return ''}};
-   const asset=value=>{if(!value)return '';try{const resolved=this.props.getAsset(value);return absolute(resolved?resolved.toString():value)}catch{return absolute(value)}};
-   const pic=(value,caption,defaultImage=null,cls='')=>{
-      const src=value?asset(value):absolute(defaultImage?.src);
-      const fallback=absolute(defaultImage?.fallback);
-      if(!src)return null;
-      return H('figure',{className:cls},H('img',{src,alt:caption||'',onError:e=>{const img=e.currentTarget;if(fallback&&img.src!==fallback){img.src=fallback;}else{img.alt='图片暂时无法加载';}}}),caption?H('figcaption',{},caption):null);
-   };
-   const sectionDefault=images.section(s.name,'');
-   const articleDefault=images.article('',get('category'),published);
-   const cover=()=>pic(get('image'),'',s.kind==='article'?articleDefault:sectionDefault,'pv-cover');
-   const heroBackground=()=>{const value=get('image'),d=images.section('home_hero','');const main=value?asset(value):absolute(d.src);const fallback=absolute(d.fallback);return {backgroundImage:'linear-gradient(90deg,#081c2df2,#081c2d40),url('+JSON.stringify(main)+'),url('+JSON.stringify(fallback)+')'};};
-   const p=(tag,k,cls)=>get(k)?H(tag,{className:cls||''},String(get(k))):null;
-   const btn=k=>p('span',k,'pv-button');
-   const items=arr('items').map((x,i)=>H('div',{className:'pv-item',key:i},H('h3',{},x.title||''),x.price?H('strong',{},x.price):null,H('p',{},x.description||'')));
-   const serviceItems=arr('items').map((x,i)=>H('details',{className:'pv-item',key:i,open:true},H('summary',{},x.title||''),H('p',{className:'pv-body'},x.description||''),x.image?pic(x.image,x.title):null,Array.isArray(x.related_articles)&&x.related_articles.length?H('div',{className:'pv-related'},H('h3',{},'Related Guides'),x.related_articles.map((id,j)=>{const a=(window.SHANGHAI_ARTICLES||[]).find(g=>g.id===id);return H('div',{className:'pv-related-item',key:j},a?pic(null,'',images.article(a.image,a.category,published),'pv-related-photo'):null,H('strong',{},a?a.title:String(id)),a?H('p',{},a.intro):null,H('span',{className:'pv-eyebrow'},'READ ARTICLE →'))})):null));
-   const articleBlocks=arr('content_blocks').map((x,i)=>H('div',{className:'pv-content-block',key:i},x.heading?H('h3',{},x.heading):null,x.text?H('p',{className:'pv-body'},x.text):null,x.image?pic(x.image,x.caption||''):null));
-   let visual;
-   if(s.kind==='hero')visual=H('div',{className:'pv-hero pv-hero-photo',style:heroBackground()},p('div','eyebrow','pv-eyebrow'),H('h1',{},get('title_line1'),H('br'),get('title_line2'),H('br'),H('em',{},get('title_accent'))),p('p','intro'),btn('primary_button'),btn('secondary_button'));
-   else if(s.kind==='strip')visual=H('div',{className:'pv-row'},['one','two','three'].map(k=>H('div',{key:k},get(k))));
-   else if(s.kind==='category')visual=H('div',{className:'pv-card'},cover(),p('h2','title'),p('p','intro'),btn('button'));
-   else if(s.kind==='article')visual=H('div',{},H('div',{className:'pv-location'},'文章列表卡片'),H('div',{className:'pv-card'},cover(),p('div','category','pv-eyebrow'),p('h2','title'),p('p','intro')),H('div',{className:'pv-location'},'文章详情页'),H('div',{className:'pv-banner'},p('h1','title'),p('p','intro')),cover(),p('p','body','pv-body'),articleBlocks,H('div',{className:'pv-gallery'},arr('gallery').map((m,i)=>H('div',{key:i},pic(m.image,m.caption)))),H('p',{className:'pv-location'},get('featured')?'已开启首页精选（最多显示三篇，按日期排序）':'未开启首页精选'));
-   else if(s.kind==='service')visual=H('div',{},H('div',{className:'pv-location'},'首页服务卡片'),H('div',{className:'pv-card'},cover(),p('div','eyebrow','pv-eyebrow'),p('h2','title'),p('p','intro'),btn('card_button')),H('div',{className:'pv-location'},'服务独立页面'),H('div',{className:'pv-banner'},p('h1','title'),p('p','intro')),cover(),p('h2','section_title'),serviceItems,btn('button'));
-   else if(s.kind==='footer')visual=H('div',{className:'pv-banner'},H('h2',{},'SHANGHAI PRIVÉ'),p('p','slogan'));
-   else visual=H('div',{className:s.kind==='steps'?'pv-hero':'pv-card'},p('div','eyebrow','pv-eyebrow'),p('h1','title'),p('p','intro'),p('h2','section_title'),p('p','body','pv-body'),p('p','location'),p('h3','form_title'),p('h3','featured_title'),p('h3','latest_title'),p('p','page_intro'),p('h3','collection_title'),items,btn('button'));
-   return H('div',{className:'pv-wrap'},H('div',{className:'pv-location'},s.location),visual,s.route?H('a',{className:'pv-live-link',href:new URL('../'+s.route,location.href).href,target:'_blank',rel:'noopener'},'查看当前已发布官网位置 ↗'):null,H('p',{className:'pv-note'},'预览使用当前编辑内容和官网默认图片；发布前修改仅在此预览。'));
- }});
- specs.forEach(s=>cms.registerPreviewTemplate(s.name,make(s)));
- cms.registerPreviewTemplate('articles',make({kind:'article',location:'Shanghai Insider · 列表卡片及文章详情页'}));
+ const cms=window.CMS,H=window.h,make=window.createClass;
+ if(!cms||!H||!make)return;
+ const specs=window.STUDIO_SECTIONS||[],published=window.SHANGHAI_CONTENT||{},articles=window.SHANGHAI_ARTICLES||[];
+ const root=new URL('../',location.href);
+ cms.registerPreviewStyle(new URL('preview.css?v=326',location.href).href);
+ const obj=v=>v&&typeof v.toJS==='function'?v.toJS():v;
+ const str=v=>typeof v==='string'?v:'';
+ const arr=v=>Array.isArray(v)?v:[];
+ function read(entry,key){try{return typeof entry?.get==='function'?entry.get(key):entry?.[key]}catch{return undefined}}
+ function fields(entry){return obj(read(entry,'data'))||{}}
+ function photo(value,getAsset){
+   if(typeof value!=='string'||!value)return '';
+   let v=value;
+   try{const a=getAsset&&getAsset(value);if(a&&typeof a.toString==='function'){const resolved=a.toString();if(resolved&&resolved!=='[object Object]')v=resolved}}catch{}
+   try{
+     const u=new URL(v,root);
+     if(u.protocol==='blob:'&&u.origin===root.origin)return u.href;
+     if(/^data:image\/(?:png|jpeg|webp|gif|avif);base64,/i.test(v))return v;
+     if(u.origin===root.origin&&u.pathname.startsWith(root.pathname+'images/uploads/'))return u.href;
+   }catch{}
+   return '';
+ }
+ function entryId(entry){
+   const path=str(read(entry,'path')),slug=str(read(entry,'slug'));
+   const id=(path.match(/(?:^|\/)articles\/([^/]+)\.json$/)?.[1]||slug||'studio-draft');
+   return /^[a-zA-Z0-9_.-]+$/.test(id)?id:'studio-draft';
+ }
+ function sectionDraft(name,data,asset){
+   const original=published[name]||{},out={};
+   // Only fields already supported by the public section schema are passed through.
+   for(const key of Object.keys(original)){
+     if(!Object.hasOwn(data,key))continue;
+     const v=data[key];
+     if(key==='image')out.image=photo(v,asset);
+     else if(key==='items')out.items=arr(v).map(item=>{const x={title:str(item?.title),description:str(item?.description)};if(name==='packages')x.price=str(item?.price);if(name.startsWith('service_')){x.image=photo(item?.image,asset);x.related_articles=arr(item?.related_articles).filter(i=>typeof i==='string');}return x});
+     else if(typeof original[key]==='string')out[key]=str(v);
+   }
+   return {kind:'section',name,fields:out};
+ }
+ const cats=['Healthcare','Food & Dining','Attractions','Hotels & Stays','Travel Essentials','Local Experiences'];
+ function articleDraft(entry,data,asset){
+   const cat=cats.includes(data.category)?data.category:'Healthcare';
+   return {kind:'article',id:entryId(entry),fields:{title:str(data.title),intro:str(data.intro),category:cat,date:str(data.date)||'2026-12-25',body:str(data.body),featured:data.featured===true,sample:data.sample===true,image:photo(data.image,asset),gallery:arr(data.gallery).filter(m=>m?.image).map(m=>({image:photo(m.image,asset),caption:str(m.caption)})).filter(m=>m.image),content_blocks:arr(data.content_blocks).map(m=>({heading:str(m?.heading),text:str(m?.text),image:photo(m?.image,asset),caption:str(m?.caption)}))}};
+ }
+ function places(spec,draft){
+   if(spec.kind==='article'){
+     const id=draft.id,i=cats.indexOf(draft.fields.category);
+     return [{label:'文章详情页',route:'#story/'+encodeURIComponent(id)},{label:'栏目文章卡片',route:'#insider/'+Math.max(0,i),focus:id},{label:'首页精选 / 最新文章',route:'#home/featured',focus:id}];
+   }
+   if(spec.kind==='service')return [{label:'服务独立页',route:spec.route},{label:'首页服务卡片',route:'#home/service-'+spec.name.slice(8)}];
+   if(spec.kind==='category')return [{label:'首页栏目卡片',route:'#home/category-'+spec.name.slice(9)},{label:'栏目独立页',route:spec.route}];
+   if(spec.name==='home_insider')return [{label:'首页 Insider',route:spec.route},{label:'精选文章',route:'#home/featured'},{label:'最新文章',route:'#home/latest'},{label:'Insider 独立页',route:'#insider'}];
+   return [{label:'官网对应位置',route:spec.route}];
+ }
+ const makePreview=spec=>make({
+   getInitialState(){return {mode:'draft',view:0,device:'auto',error:false}},
+   componentDidMount(){this.sync()},
+   componentDidUpdate(){this.sync()},
+   sync(){
+     if(!this.frame)return;
+     try{
+       const data=fields(this.props?.entry);
+       const draft=spec.kind==='article'?articleDraft(this.props?.entry,data,this.props?.getAsset):sectionDraft(spec.name,data,this.props?.getAsset);
+       const views=places(spec,draft),v=views[this.state.view]||views[0];
+       const originalArticle=spec.kind==='article'&&articles.find(a=>a.id===draft.id);
+       let route=v.route,focus=v.focus||'';
+       if(this.state.mode==='published'&&originalArticle&&this.state.view===1)route='#insider/'+Math.max(0,cats.indexOf(originalArticle.category));
+       if(this.state.mode==='published'&&spec.kind==='article'&&!originalArticle){route='#insider';focus='';}
+       const api=this.frame.contentWindow?.SHANGHAI_PREVIEW;
+       if(!api)return;
+       api.apply({mode:this.state.mode,route,focus,draft});
+     }catch(e){if(!this.state.error)this.setState({error:true});}
+   },
+   render(){
+     const data=fields(this.props?.entry);
+     const draft=spec.kind==='article'?articleDraft(this.props?.entry,data,this.props?.getAsset):sectionDraft(spec.name,data,this.props?.getAsset);
+     const views=places(spec,draft),view=views[this.state.view]||views[0];
+     const button=(label,selected,action)=>H('button',{type:'button',className:selected?'active':'',onClick:action},label);
+     const publishedExists=spec.kind!=='article'||articles.some(a=>a.id===draft.id);
+     const frameWidth=this.state.device==='phone'?'390px':this.state.device==='desktop'?'1200px':'100%';
+     return H('div',{className:'live-preview'},
+       H('div',{className:'live-tools'},
+         H('strong',{},spec.location),
+         H('div',{className:'live-controls'},button('当前已发布官网',this.state.mode==='published',()=>this.setState({mode:'published',error:false})),button('编辑后实时预览',this.state.mode==='draft',()=>this.setState({mode:'draft',error:false}))),
+         H('div',{className:'live-controls'},...views.map((v,i)=>button(v.label,this.state.view===i,()=>this.setState({view:i,error:false})))),
+         H('div',{className:'live-controls'},...['auto','phone','desktop'].map((d,i)=>button(['自适应','手机','电脑'][i],this.state.device===d,()=>this.setState({device:d}))),publishedExists?H('a',{href:new URL('./'+view.route,root).href,target:'_blank',rel:'noopener noreferrer'},'新窗口查看官网 ↗'):null),
+         this.state.mode==='published'&&!publishedExists?H('p',{},'此文章尚未发布，官网目前没有这篇文章。下方显示现有栏目。'):null,
+         this.state.error?H('p',{role:'alert'},'预览暂时无法同步；请使用下方重新加载按钮。'):null,
+         H('p',{},'与官网共用页面代码、样式、图片和数据。当前已发布模式不显示未发布的修改。')),
+       H('div',{className:'live-viewport'},H('iframe',{title:'与官网同源的实时页面预览',src:new URL('preview-site.html?v=326',root).href,style:{width:frameWidth},ref:el=>{this.frame=el},onLoad:()=>this.sync()})),
+       button('重新加载预览',false,()=>{if(this.frame)this.frame.src=new URL('preview-site.html?v=326',root).href+'&reload='+Date.now();this.setState({error:false})}));
+   }
+ });
+ specs.forEach(s=>cms.registerPreviewTemplate(s.name,makePreview(s)));
+ cms.registerPreviewTemplate('articles',makePreview({kind:'article',location:'Shanghai Insider · 文章及列表卡片'}));
 };
