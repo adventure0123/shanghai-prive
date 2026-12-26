@@ -27,7 +27,7 @@ if '--dist' in sys.argv:
     dist=ROOT/'dist'
     if dist.exists(): shutil.rmtree(dist)
     dist.mkdir()
-    for f in ('index.html','robots.txt'): shutil.copy2(ROOT/f,dist/f)
+    for f in ('index.html','robots.txt','content-studio.html'): shutil.copy2(ROOT/f,dist/f)
     for d in ('admin','assets','images'): shutil.copytree(ROOT/d,dist/d)
     (dist/'.nojekyll').touch()
 print(f'Built {len(entries)} articles')
