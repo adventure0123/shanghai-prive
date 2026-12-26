@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),H=require('../admin/history.js');
+const a='a'.repeat(40),b='b'.repeat(40);const runs=[{id:1,head_sha:a,head_branch:'main',status:'completed',conclusion:'success',updated_at:'2026-12-24'},{id:2,head_sha:a,head_branch:'main',status:'completed',conclusion:'failure'},{id:3,head_sha:b,head_branch:'draft',status:'completed',conclusion:'success'}];
+assert.equal(H.runIndex(runs).get(a).id,2);assert.equal(H.successful(runs).length,1);assert.equal(H.successful(runs)[0].head_sha,a);assert.equal(H.validSha('../main'),false);assert.equal(H.type({commit:{message:'上传图片'}}),'media');
+const html=fs.readFileSync('dist/admin/history.html','utf8');assert.ok(html.includes('restore-content.yml')&&html.includes('RESTORE CONTENT'));
+const workflow=fs.readFileSync('.github/workflows/restore-content.yml','utf8');for(const guard of ['expected_main_sha','git merge-base --is-ancestor','git restore --source=','git push origin HEAD:main','gh workflow run pages.yml'])assert.ok(workflow.includes(guard));assert.ok(!workflow.includes('git push --force'));
+console.log('History classification, successful deployment filter and restore guards passed');

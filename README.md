@@ -65,3 +65,6 @@ GitHub Pages 不运行服务器代码。使用 Cloudflare Worker 认证中转（
 
 ## V3.3.4 iPhone 编辑工具栏修正
 针对手机截图中 Decap 原生工具栏子项仍以 height:100% 撑高、按钮覆盖预览的情况，改为两行网格并显式重置子项高度。手机收起重复预览按钮和外层次要操作，保留原保存、发布、删除及编辑/预览切换。桌面布局不变。
+
+## V3.3.5 版本历史与内容恢复
+后台 history.html 读取公开 GitHub 主分支提交和 Pages workflow runs；不需要 token。仅成功部署过的主分支版本可选为内容恢复目标。恢复需在 GitHub Actions 手工运行 restore-content.yml，输入目标 SHA、当前主分支 SHA 和 RESTORE CONTENT。恢复文章及页面 JSON，覆盖历史上传但保留之后新增图片；不改变代码、配置和未合并草稿。以新提交记录恢复，非强制推送，并显式触发 Pages。完整代码回滚另行评估。公开 API 限流时使用 GitHub 原始页面。
