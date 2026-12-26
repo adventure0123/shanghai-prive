@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/test_article_blocks.py
       - run: python3 scripts/build.py --dist
+      - run: node scripts/test_studio_routes.js
       - name: Check JavaScript syntax
         run: |
           node --check assets/site.js
@@ -24,6 +25,9 @@ jobs:
           node --check admin/previews.js
           node --check admin/map.js
           node --check admin/sections.js
+          node --check admin/studio-router.js
+          node --check admin/workspace.js
+          node --check admin/cms-bridge.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

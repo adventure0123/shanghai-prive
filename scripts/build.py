@@ -70,13 +70,16 @@ if '--dist' in sys.argv:
     version=hashlib.sha256(config).hexdigest()[:16]
     config_name=f'config-{version}.yml'
     (admin/config_name).write_bytes(config)
-    html=(admin/'index.html').read_text(encoding='utf-8')
-    if 'href="config.yml"' not in html: raise ValueError('Missing CMS config link')
-    html=html.replace('href="config.yml"',f'href="{config_name}"')
+    cms=(admin/'cms.html').read_text(encoding='utf-8')
+    if 'href="config.yml"' not in cms: raise ValueError('Missing CMS config link')
+    cms=cms.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        html=html.replace(f'src="{asset}"',f'src="{asset}?v=323"')
-    (admin/'index.html').write_text(html,encoding='utf-8')
-    (admin/'editor.html').write_text(html,encoding='utf-8')
+        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=324"')
+    (admin/'cms.html').write_text(cms,encoding='utf-8')
+    # All public admin URLs use one persistent workspace. The CMS is embedded separately.
+    html=(admin/'index.html').read_text(encoding='utf-8')
+    for alias in ('editor.html','map.html'):
+        (admin/alias).write_text(html,encoding='utf-8')
     for name in ('homepage','services','categories','articles','pages','shared'):
         if not re.search(r'^  - name: '+name+r'\s*$', config.decode('utf-8'),re.M):
             raise ValueError('Missing CMS collection: '+name)

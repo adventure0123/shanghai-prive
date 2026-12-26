@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const R=require('../admin/studio-router.js');
+const ctx={window:{}};vm.runInNewContext(fs.readFileSync('admin/sections.js','utf8'),ctx);
+const sections=ctx.window.STUDIO_SECTIONS;
+assert.equal(sections.length,21);
+for(const s of sections){
+ const target='/collections/'+s.group+'/entries/'+s.name;
+ assert.equal(R.entry(s.group,s.name),target);
+ assert.equal(R.normalize('#/edit/'+s.group+'/'+s.name),target);
+ assert.equal(R.normalize('#'+target),target);
+ const u=new URL(R.cmsURL(target),'https://example.test/admin/');
+ assert.equal(u.pathname,'/admin/cms.html');
+ assert.equal(u.searchParams.get('target'),target);
+ assert.equal(u.hash,'#'+target);
+}
+for(const v of ['','#map','#/','https://evil.test/','#/collections/nope','#/edit/homepage/..','#/edit/homepage/%2Fetc','#/collections/articles/new/extra'])assert.equal(R.normalize(v),null);
+assert.equal(R.normalize('#/collections/articles/new'),'/collections/articles/new');
+assert.equal(R.normalize('#/workflow'),'/workflow');
+const t=R.entry('services','service_health');
+assert.equal(R.shouldRestore(t,'/collections/homepage',true,false,false),true);
+assert.equal(R.shouldRestore(t,t,true,false,false),false);
+assert.equal(R.shouldRestore(t,'/collections/homepage',false,false,false),false);
+assert.equal(R.shouldRestore(t,'/collections/homepage',true,true,false),false);
+assert.equal(R.shouldRestore(t,'/collections/homepage',true,false,true),false);
+const html=fs.readFileSync('dist/admin/index.html','utf8');
+for(const p of ['dist/admin/editor.html','dist/admin/map.html'])assert.equal(fs.readFileSync(p,'utf8'),html);
+assert.ok(html.includes('id="cms-frame"')&&html.includes('id="map-view"')&&html.includes('id="nav-map"'));
+assert.ok(!html.includes('window.CMS.init()'));
+const cms=fs.readFileSync('dist/admin/cms.html','utf8');const match=cms.match(/href="(config-[a-f0-9]+\.yml)"/);
+assert.ok(match&&fs.existsSync('dist/admin/'+match[1]));
+assert.ok(cms.includes('window.CMS.init()'));
+console.log('All 21 page links, legacy route aliases, one-time login fallback and unified deployment entry checks passed');
