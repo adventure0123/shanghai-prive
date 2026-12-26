@@ -48,3 +48,13 @@ assert.deepEqual(T.list(items,'Food & Dining').map(x=>x.id),['b','a']);
 assert.equal(T.indexForArticle(items,'a',R.topics),1);
 assert.ok(html.includes('id="topic-panel"')&&html.includes('topic-catalog.js'));
 console.log('Six topic dashboards, category-prefilled new article routes and published article filtering passed');
+
+const account=require('../admin/account.js');
+const removed=[];
+account.clear({removeItem(key){removed.push(key)}});
+assert.deepEqual(removed,['decap-cms-user']);
+assert.ok(html.includes('id="account-dialog"')&&html.includes('id="mobile-sections"')&&html.includes('account.js?v=330'));
+assert.ok(cms.includes('id="studio-phone-tools"')&&cms.includes('cms-mobile.css?v=330')&&cms.includes('cms-mobile.js?v=330'));
+const phoneCss=fs.readFileSync('dist/admin/cms-mobile.css','utf8');
+assert.ok(phoneCss.includes('.Pane2{display:none')&&phoneCss.includes('.Pane1{display:none'));
+console.log('Account controls, scoped sign-out and mobile editor wiring passed');

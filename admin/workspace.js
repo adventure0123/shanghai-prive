@@ -4,6 +4,11 @@
  const groupLabels={homepage:'01 首页区域',services:'02 三大服务',categories:'03 Insider 专题栏目',pages:'05 独立页面',shared:'06 全站内容'};
  let last=null,loaded=false,activeTopic=-1,articles=window.SHANGHAI_ARTICLES||[],sections=window.SHANGHAI_CONTENT||{};
  const sidebar=document.getElementById('edit-links');
+ const drawer=document.getElementById('edit-sidebar'),menu=document.getElementById('mobile-sections');
+ function closeMenu(){drawer.classList.remove('phone-open');menu.setAttribute('aria-expanded','false')}
+ menu.onclick=()=>{const open=drawer.classList.toggle('phone-open');menu.setAttribute('aria-expanded',String(open))};
+ sidebar.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>=1000)closeMenu()});
  const makeLink=(title,route)=>{const a=document.createElement('a');a.textContent=title;a.href='#'+route;a.dataset.route=route;return a};
  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
  const external=(title,url)=>{const a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
@@ -73,7 +78,7 @@
  const tools=document.querySelector('.edit-toolbar-actions'),back=buttonLink('返回当前专题','/topics/0');back.id='back-topic';tools.prepend(back);
  function render(){
    const route=R.normalize(location.hash),isTopic=!!route&&route.startsWith('/topics/');
-   map.hidden=!!route;edit.hidden=!route;resume.hidden=!last||!!route;
+   map.hidden=!!route;edit.hidden=!route;resume.hidden=!last||!!route;document.body.classList.toggle('studio-editing',!!route);closeMenu();
    document.getElementById('nav-map').toggleAttribute('aria-current',!route);
    document.getElementById('nav-topics').toggleAttribute('aria-current',isTopic);
    document.getElementById('nav-articles').toggleAttribute('aria-current',route==='/collections/articles');
