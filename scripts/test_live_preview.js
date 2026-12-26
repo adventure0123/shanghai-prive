@@ -33,3 +33,4 @@ const unicode='2026-12-25-测试';
 window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#story/'+encodeURIComponent(unicode),draft:{kind:'article',id:unicode,fields:{title:'Unicode title',category:'Food & Dining',intro:'Example',body:'Example body',date:'2026-12-25',image:'',gallery:[]}}});
 assert.ok(main.innerHTML.includes('Unicode title'));
 console.log('Versioned published assets and Unicode article routes passed');
+for(const file of ['dist/index.html','dist/preview-site.html'])assert.ok(!fs.readFileSync(file,'utf8').includes('Non-commercial editorial prototype · Sample content only · No bookings or payments'),file+' must not display the global prototype banner');
