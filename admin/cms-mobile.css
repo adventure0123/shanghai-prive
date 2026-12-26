@@ -24,3 +24,4 @@
  #studio-phone-tools button,#studio-phone-tools a{flex:1;min-height:44px;display:flex;justify-content:center;align-items:center;padding:7px 4px;border:1px solid #b99b69;border-radius:6px;background:#fff;color:#132d40;font:600 12px system-ui,sans-serif;text-decoration:none;white-space:nowrap}
  #studio-phone-tools [aria-pressed="true"]{background:#132d40;color:#fff;border-color:#132d40}
 }
+@media(max-width:799px){html.studio-embedded #studio-phone-tools a{display:none}html.studio-phone [data-studio-toolbar]>a{flex:1 1 60%!important}html.studio-phone [data-studio-toolbar] button{min-height:44px!important}html.studio-phone [data-studio-content] .Pane1>div{padding-left:8px!important;padding-right:8px!important}html.studio-phone #studio-phone-tools{padding-top:4px;padding-bottom:4px}html.studio-phone.studio-embedded [data-studio-editor]{padding-bottom:54px!important}}

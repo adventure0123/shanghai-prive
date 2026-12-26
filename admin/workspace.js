@@ -5,8 +5,12 @@
  let last=null,loaded=false,activeTopic=-1,articles=window.SHANGHAI_ARTICLES||[],sections=window.SHANGHAI_CONTENT||{};
  const sidebar=document.getElementById('edit-links');
  const drawer=document.getElementById('edit-sidebar'),menu=document.getElementById('mobile-sections');
- function closeMenu(){drawer.classList.remove('phone-open');menu.setAttribute('aria-expanded','false')}
- menu.onclick=()=>{const open=drawer.classList.toggle('phone-open');menu.setAttribute('aria-expanded',String(open))};
+ const overlay=document.getElementById('drawer-overlay'),close=document.getElementById('drawer-close');
+ function setMenu(open){drawer.classList.toggle('phone-open',open);menu.setAttribute('aria-expanded',String(open));overlay.hidden=!open;if(open)close.focus()}
+ function closeMenu(){setMenu(false)}
+ menu.onclick=()=>setMenu(!drawer.classList.contains('phone-open'));
+ overlay.onclick=close.onclick=()=>{closeMenu();menu.focus()};
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('phone-open')){closeMenu();menu.focus()}});
  sidebar.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
  window.addEventListener('resize',()=>{if(window.innerWidth>=1000)closeMenu()});
  const makeLink=(title,route)=>{const a=document.createElement('a');a.textContent=title;a.href='#'+route;a.dataset.route=route;return a};
@@ -56,14 +60,14 @@
    R.topics.forEach(([name],n)=>{const a=buttonLink(name,R.topic(n),n===i);switcher.append(a)});panel.append(switcher);
    const head=node('div',null,'topic-head'),desc=node('div');desc.append(node('small','SHANGHAI INSIDER / '+cn),node('h2',title),node('p',data.intro||''));head.append(desc);
    const acts=node('div',null,'actions');acts.append(buttonLink('＋ 新增'+cn+'文章',R.newArticle(i),true),buttonLink('编辑栏目卡片及专题标题',R.entry('categories','category_'+i)),external('查看真实专题页面 ↗','../#insider/'+i));const reload=node('button','刷新已发布内容','topic-refresh');reload.type='button';reload.onclick=async()=>{reload.disabled=true;reload.textContent='正在刷新…';if(window.SHANGHAI_REFRESH)await window.SHANGHAI_REFRESH();if(reload.isConnected){reload.disabled=false;reload.textContent='刷新已发布内容';}};acts.append(reload);head.append(acts);panel.append(head);
-   const cols=node('div',null,'topic-columns'),left=node('section',null,'topic-list'),right=node('section',null,'topic-live');
+   const cols=node('div',null,'topic-columns'),left=node('section',null,'topic-list'),right=node('details',null,'topic-live');
    const listHeading=node('div',null,'topic-list-head');listHeading.append(node('h3','已发布文章 · '+list.length+' 篇'),node('p','下列顺序与官网专题默认排序一致。未发布草稿请在审核发布中查看。'));
    const search=node('input');search.type='search';search.placeholder='搜索本栏目文章';search.setAttribute('aria-label','搜索本栏目文章');listHeading.append(search);left.append(listHeading);
    const rows=node('div',null,'topic-rows');left.append(rows);
    function renderRows(){const q=search.value.trim().toLowerCase(),filtered=list.filter(a=>[a.title,a.intro].join(' ').toLowerCase().includes(q));rows.replaceChildren();if(!filtered.length)rows.append(node('p',q?'没有匹配文章。':'本栏目还没有已发布文章，可点击新增。','topic-empty'));for(const a of filtered){const row=node('article',null,'topic-article'),copy=node('div');row.append(pic(a));copy.append(node('h4',a.title),node('p',a.intro),node('small',String(a.date||'')+(a.sample?' · 示例文章':'')));const actions=node('div',null,'actions');actions.append(buttonLink('编辑文章',R.entry('articles',a.id),true),external('官网详情 ↗','../#story/'+encodeURIComponent(a.id)));copy.append(actions);row.append(copy);rows.append(row)}}
    search.oninput=renderRows;renderRows();
-   right.append(node('h3','当前已发布的专题页面'),node('p','下方直接加载官网原页面，可点击文章查看详情。'));
-   const live=node('iframe');live.title=title+' 官网预览';live.src='../?studio_preview=327#insider/'+i;live.loading='lazy';right.append(live);
+   right.open=window.matchMedia('(min-width:1200px)').matches;right.append(node('summary','查看官网专题预览'),node('p','此处直接加载已发布的官网原页面。'));
+   const live=node('iframe');live.title=title+' 官网预览';live.loading='lazy';const loadLive=()=>{if(right.open&&!live.hasAttribute('src'))live.src='../?studio_preview=333#insider/'+i};right.addEventListener('toggle',loadLive);right.append(live);loadLive();
    cols.append(left,right);panel.append(cols);
    const bottom=node('div',null,'actions');bottom.append(buttonLink('查看审核与草稿','/workflow'),buttonLink('全部原创文章',R.collection('articles')));panel.append(bottom);
  }
