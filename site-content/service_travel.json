@@ -7,19 +7,35 @@
   "items": [
     {
       "title": "The historic Bund",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": [
+        "city-guide"
+      ]
     },
     {
       "title": "Traditional gardens and heritage",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": [
+        "city-guide"
+      ]
     },
     {
       "title": "Culinary discovery",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": [
+        "dining-guide"
+      ]
     },
     {
       "title": "Personalized city itineraries",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": [
+        "local-guide"
+      ]
     }
   ],
   "card_button": "DISCOVER MORE →",

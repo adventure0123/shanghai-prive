@@ -243,6 +243,24 @@ collections:
                 name: description
                 widget: text
                 required: true
+                hint: "展开后直接显示的英文文字；可写多段，段落间空一行。"
+              - label: "项目配图（可选）"
+                name: image
+                widget: image
+                required: false
+                choose_url: false
+                hint: "展开后文字下方显示。仅使用有权公开且不含私人或患者信息的图片。"
+              - label: "关联文章（可多选）"
+                name: related_articles
+                widget: relation
+                collection: articles
+                search_fields: ['title', 'category']
+                display_fields: ['title', 'category']
+                value_field: '{{slug}}'
+                multiple: true
+                required: false
+                hint: "先在 04 原创文章中发布文章，再在此按标题搜索选择。官网展开后显示封面、标题、摘要，可点击进入完整文章。"
+
           - label: "首页卡片链接文字"
             name: card_button
             widget: string
@@ -292,6 +310,24 @@ collections:
                 name: description
                 widget: text
                 required: true
+                hint: "展开后直接显示的英文文字；可写多段，段落间空一行。"
+              - label: "项目配图（可选）"
+                name: image
+                widget: image
+                required: false
+                choose_url: false
+                hint: "展开后文字下方显示。仅使用有权公开且不含私人或患者信息的图片。"
+              - label: "关联文章（可多选）"
+                name: related_articles
+                widget: relation
+                collection: articles
+                search_fields: ['title', 'category']
+                display_fields: ['title', 'category']
+                value_field: '{{slug}}'
+                multiple: true
+                required: false
+                hint: "先在 04 原创文章中发布文章，再在此按标题搜索选择。官网展开后显示封面、标题、摘要，可点击进入完整文章。"
+
           - label: "首页卡片链接文字"
             name: card_button
             widget: string
@@ -341,6 +377,24 @@ collections:
                 name: description
                 widget: text
                 required: true
+                hint: "展开后直接显示的英文文字；可写多段，段落间空一行。"
+              - label: "项目配图（可选）"
+                name: image
+                widget: image
+                required: false
+                choose_url: false
+                hint: "展开后文字下方显示。仅使用有权公开且不含私人或患者信息的图片。"
+              - label: "关联文章（可多选）"
+                name: related_articles
+                widget: relation
+                collection: articles
+                search_fields: ['title', 'category']
+                display_fields: ['title', 'category']
+                value_field: '{{slug}}'
+                multiple: true
+                required: false
+                hint: "先在 04 原创文章中发布文章，再在此按标题搜索选择。官网展开后显示封面、标题、摘要，可点击进入完整文章。"
+
           - label: "首页卡片链接文字"
             name: card_button
             widget: string

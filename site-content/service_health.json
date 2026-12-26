@@ -7,23 +7,35 @@
   "items": [
     {
       "title": "Appointment coordination",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": [
+        "health-guide"
+      ]
     },
     {
       "title": "Qualified medical interpretation",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": []
     },
     {
       "title": "Health checkup coordination",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": []
     },
     {
       "title": "Non-clinical visit accompaniment",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": []
     },
     {
       "title": "Document organization",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope."
+      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "image": "",
+      "related_articles": []
     }
   ],
   "card_button": "DISCOVER MORE →",

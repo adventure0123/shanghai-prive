@@ -19,6 +19,14 @@ for file in sorted((ROOT/'site-content').glob('*.json')):
     d=json.loads(file.read_text(encoding='utf-8'))
     if not isinstance(d,dict): raise ValueError('Invalid section: '+file.name)
     if 'image' in d: d['image']=image_path(d['image'])
+    if file.stem.startswith('service_'):
+        for item in d.get('items', []):
+            if not isinstance(item,dict): raise ValueError('Invalid service item: '+file.name)
+            item['image']=image_path(item.get('image'))
+            refs=item.get('related_articles') or []
+            if not isinstance(refs,list) or any(not isinstance(x,str) for x in refs):
+                raise ValueError('Invalid related article IDs: '+file.name)
+            item['related_articles']=list(dict.fromkeys(refs))
     section_data[file.stem]=d
 (ROOT/'assets/site-content.generated.js').write_text('window.SHANGHAI_CONTENT = '+json.dumps(section_data,ensure_ascii=True)+';\n',encoding='utf-8')
 entries=[]
@@ -47,13 +55,11 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in html: raise ValueError('Missing CMS config link')
     html=html.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        html=html.replace(f'src="{asset}"',f'src="{asset}?v=321"')
+        html=html.replace(f'src="{asset}"',f'src="{asset}?v=322"')
     (admin/'index.html').write_text(html,encoding='utf-8')
     (admin/'editor.html').write_text(html,encoding='utf-8')
     for name in ('homepage','services','categories','articles','pages','shared'):
-        if not re.search(r'^  - name: '+name+r'\s*
-print(f'Built {len(entries)} articles')
-, config.decode('utf-8'),re.M):
+        if not re.search(r'^  - name: '+name+r'\s*$', config.decode('utf-8'),re.M):
             raise ValueError('Missing CMS collection: '+name)
     print('CMS config version:',version,'(six collections verified)')
     (dist/'.nojekyll').touch()
