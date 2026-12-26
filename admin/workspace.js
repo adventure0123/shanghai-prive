@@ -71,10 +71,38 @@
    cols.append(left,right);panel.append(cols);
    const bottom=node('div',null,'actions');bottom.append(buttonLink('查看审核与草稿','/workflow'),buttonLink('全部原创文章',R.collection('articles')));panel.append(bottom);
  }
+ const defaultHelp=help.textContent;
  function position(route,force){
+   if(!R.isCMSRoute(route))return;
+   help.textContent=defaultHelp;
    if(!loaded){frame.src=R.cmsURL(route);loaded=true;return;}
-   try{const w=frame.contentWindow;if(R.normalize(w.location.hash)!==route)w.location.hash=route;else if(force)frame.focus();}catch{frame.src=R.cmsURL(route);}
+   try{
+     const w=frame.contentWindow;
+     if(typeof w.STUDIO_NAVIGATE==='function')w.STUDIO_NAVIGATE(route);
+     else if(R.normalize(w.location.hash)!==route)w.location.hash=route;
+     if(force)frame.focus();
+   }catch{frame.src=R.cmsURL(route);}
  }
+ frame.addEventListener('load',()=>{if(last&&R.isCMSRoute(last)&&!frame.hidden){try{frame.contentWindow.STUDIO_NAVIGATE?.(last)}catch{}}});
+ window.addEventListener('message',e=>{
+   if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.source!=='shanghai-cms'||frame.hidden||edit.hidden)return;
+   const route=R.normalize(e.data.route);if(!R.isCMSRoute(route))return;
+   if(e.data.type==='ready'&&route===last){
+     help.textContent='已打开对应编辑区域。切换项目之前请保存草稿。';
+     const u=new URL(location.href);if(u.searchParams.has('signedout')){u.searchParams.delete('signedout');history.replaceState(null,'',u.href)}
+   }else if(e.data.type==='unresolved'&&route===last){
+     help.textContent='未能自动打开所选区域，请点击「重新定位」或在编辑器内选择一次。';
+   }else if(e.data.type==='navigate'&&route!==last){
+     // A deliberate native link or a new-entry save changed the actual editor route.
+     // Reflect it without reloading the iframe or fighting the editor's own history.
+     last=route;history.replaceState(null,'','#'+route);render();
+   }
+ });
+ document.addEventListener('click',e=>{
+   const a=e.target.closest?.('a[data-route]');
+   if(!a)return;const route=R.normalize(a.dataset.route);
+   if(R.isCMSRoute(route)&&route===R.normalize(location.hash))position(route,true);
+ });
  function updateSelection(route){
    sidebar.querySelectorAll('a[data-route]').forEach(a=>{const selected=a.dataset.route===route;a.toggleAttribute('aria-current',selected);if(selected)for(let p=a.parentElement;p&&p!==sidebar;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
    if(activeTopic>=0){const d=sidebar.querySelector('[data-topic="'+activeTopic+'"]');if(d){d.open=true;d.parentElement.open=true;}}

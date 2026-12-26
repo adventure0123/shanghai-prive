@@ -26,7 +26,15 @@
  }
  const entry=(group,name)=>normalize('/collections/'+group+'/entries/'+encodeURIComponent(name));
  const collection=group=>normalize('/collections/'+group);
- const cmsURL=route=>{const r=normalize(route);return r&&!r.startsWith('/topics/')?'cms.html?v=334&target='+encodeURIComponent(r)+'#'+r:null};
+ const cmsURL=route=>{const r=normalize(route);return r&&!r.startsWith('/topics/')?'cms.html?v=336&target='+encodeURIComponent(r)+'#'+r:null};
  const shouldRestore=(target,current,ready,interacted,finished)=>Boolean(target&&ready&&!interacted&&!finished&&target!==current&&(current===null||current==='/collections/homepage'));
- return {groups,topics,topic,newArticle,normalize,entry,collection,cmsURL,shouldRestore};
+ const isEntryRoute=route=>typeof route==='string'&&(/^\/collections\/[^/]+\/entries\/[^/]+$/.test(route)||/^\/collections\/articles\/new(?:\?|$)/.test(route));
+ const isCMSRoute=route=>Boolean(normalize(route)&&!normalize(route).startsWith('/topics/'));
+ function navigationState(target,current,editorReady,collectionReady){
+   if(!isCMSRoute(target))return 'invalid';
+   if(target===current)return (isEntryRoute(target)?editorReady:collectionReady&&!editorReady)?'ready':'wait';
+   if(collectionReady&&!editorReady)return 'restore';
+   return 'wait';
+ }
+ return {groups,topics,topic,newArticle,normalize,entry,collection,cmsURL,shouldRestore,isEntryRoute,isCMSRoute,navigationState};
 });

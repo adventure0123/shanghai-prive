@@ -82,3 +82,13 @@ console.log('Legacy/new media paths, draft asset resolution and fallback passed'
 assert.equal((html.match(/class="nav-icon"/g)||[]).length,5);assert.ok(html.includes('id="drawer-overlay"')&&html.includes('id="drawer-close"')&&html.includes('id="home-outline"'));const studioCss=fs.readFileSync('dist/admin/studio.css','utf8');assert.ok(studioCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&studioCss.includes('@media(min-width:1000px)'));console.log('Mobile-first navigation and drawer layout wiring passed');
 
 assert.ok(phoneCss.includes('grid-template-rows:auto auto!important')&&phoneCss.includes('[data-studio-toolbar]>*')&&phoneCss.includes('height:auto!important;min-height:0!important')&&phoneCss.includes('[data-studio-view-controls]'));assert.ok(html.includes('id="editor-more"'));console.log('Mobile toolbar resets and compact action menu passed');
+
+const strip=R.entry('homepage','home_strip');
+assert.equal(R.navigationState(strip,strip,false,true),'wait');
+assert.equal(R.navigationState(strip,'/collections/homepage',false,true),'restore');
+assert.equal(R.navigationState(strip,strip,true,true),'ready');
+assert.equal(R.navigationState(strip,null,false,false),'wait');
+assert.equal(R.navigationState('/collections/articles','/collections/articles',false,true),'ready');
+assert.equal(R.isCMSRoute('/topics/1'),false);
+assert.ok(cms.includes('cms-bridge.js?v=336')&&html.includes('workspace.js?v=336'));
+console.log('Direct entry navigation, authentication fallback and single-selection sync passed');

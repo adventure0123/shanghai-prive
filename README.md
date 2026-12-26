@@ -68,3 +68,6 @@ GitHub Pages 不运行服务器代码。使用 Cloudflare Worker 认证中转（
 
 ## V3.3.5 版本历史与内容恢复
 后台 history.html 读取公开 GitHub 主分支提交和 Pages workflow runs；不需要 token。仅成功部署过的主分支版本可选为内容恢复目标。恢复需在 GitHub Actions 手工运行 restore-content.yml，输入目标 SHA、当前主分支 SHA 和 RESTORE CONTENT。恢复文章及页面 JSON，覆盖历史上传但保留之后新增图片；不改变代码、配置和未合并草稿。以新提交记录恢复，非强制推送，并显式触发 Pages。完整代码回滚另行评估。公开 API 限流时使用 GitHub 原始页面。
+
+## V3.3.6 编辑定位同步
+左侧页面定位与 Decap 实际路由使用同一条直接编辑链接。认证期间保留最新目标，默认集合回退时重新定位，原生主动导航同步外层选中项，同一项可重新点击定位。保留独立编辑器作为故障备用入口；无内容、权限或登录配置更改。
