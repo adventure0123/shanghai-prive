@@ -31,3 +31,20 @@ const cms=fs.readFileSync('dist/admin/cms.html','utf8');const match=cms.match(/h
 assert.ok(match&&fs.existsSync('dist/admin/'+match[1]));
 assert.ok(cms.includes('window.CMS.init()'));
 console.log('All 21 page links, legacy route aliases, one-time login fallback and unified deployment entry checks passed');
+
+const T=require('../admin/topic-catalog.js');
+for(let i=0;i<6;i++){
+ assert.equal(R.normalize('#'+R.topic(i)),R.topic(i));
+ assert.equal(R.cmsURL(R.topic(i)),null);
+ const route=R.newArticle(i),u=new URL(R.cmsURL(route),'https://example.test/admin/');
+ assert.equal(R.normalize('#'+route),route);
+ assert.equal(u.searchParams.get('target'),route);
+ assert.equal(new URLSearchParams(route.split('?')[1]).get('category'),R.topics[i][1]);
+}
+assert.equal(R.normalize('/collections/articles/new?category=invalid'),null);
+assert.equal(R.topic(6),null);
+const items=[{id:'a',category:'Food & Dining',date:'2026-01-01'},{id:'b',category:'Food & Dining',date:'2026-02-01'},{id:'c',category:'Attractions',date:'2026-03-01'}];
+assert.deepEqual(T.list(items,'Food & Dining').map(x=>x.id),['b','a']);
+assert.equal(T.indexForArticle(items,'a',R.topics),1);
+assert.ok(html.includes('id="topic-panel"')&&html.includes('topic-catalog.js'));
+console.log('Six topic dashboards, category-prefilled new article routes and published article filtering passed');

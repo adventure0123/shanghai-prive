@@ -82,6 +82,10 @@ if '--dist' in sys.argv:
     (admin/'cms.html').write_text(cms,encoding='utf-8')
     # All public admin URLs use one persistent workspace. The CMS is embedded separately.
     html=(admin/'index.html').read_text(encoding='utf-8')
+    for asset in ('site-content.generated.js','articles.generated.js'):
+        content_version=hashlib.sha256((dist/'assets'/asset).read_bytes()).hexdigest()[:16]
+        html=html.replace(f'{asset}?v=327',f'{asset}?v={content_version}')
+    (admin/'index.html').write_text(html,encoding='utf-8')
     for alias in ('editor.html','map.html'):
         (admin/alias).write_text(html,encoding='utf-8')
     for name in ('homepage','services','categories','articles','pages','shared'):

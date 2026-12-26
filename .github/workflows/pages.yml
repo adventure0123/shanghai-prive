@@ -30,6 +30,7 @@ jobs:
           node --check admin/sections.js
           node --check admin/studio-router.js
           node --check admin/workspace.js
+          node --check admin/topic-catalog.js
           node --check admin/cms-bridge.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

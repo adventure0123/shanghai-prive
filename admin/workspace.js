@@ -1,34 +1,96 @@
 (function(){
- const R=window.StudioRouter,specs=window.STUDIO_SECTIONS||[];
- const map=document.getElementById('map-view'),edit=document.getElementById('edit-view'),frame=document.getElementById('cms-frame'),label=document.getElementById('edit-label'),resume=document.getElementById('nav-resume');
- const groupLabels={homepage:'01 首页区域',services:'02 三大服务',categories:'03 Insider 栏目',pages:'05 独立页面',shared:'06 全站内容'};
- let last=null,loaded=false;
+ const R=window.StudioRouter,specs=window.STUDIO_SECTIONS||[],I=window.SHANGHAI_IMAGES,T=window.StudioTopics;
+ const map=document.getElementById('map-view'),edit=document.getElementById('edit-view'),frame=document.getElementById('cms-frame'),label=document.getElementById('edit-label'),resume=document.getElementById('nav-resume'),panel=document.getElementById('topic-panel'),help=document.getElementById('edit-help'),standalone=document.getElementById('standalone'),reopen=document.getElementById('reopen');
+ const groupLabels={homepage:'01 首页区域',services:'02 三大服务',categories:'03 Insider 专题栏目',pages:'05 独立页面',shared:'06 全站内容'};
+ let last=null,loaded=false,activeTopic=-1,articles=window.SHANGHAI_ARTICLES||[],sections=window.SHANGHAI_CONTENT||{};
  const sidebar=document.getElementById('edit-links');
  const makeLink=(title,route)=>{const a=document.createElement('a');a.textContent=title;a.href='#'+route;a.dataset.route=route;return a};
- for(const [group,title] of Object.entries(groupLabels)){
-   const d=document.createElement('details'),s=document.createElement('summary');s.textContent=title;d.append(s);
-   specs.filter(x=>x.group===group).forEach(x=>d.append(makeLink(x.label,R.entry(x.group,x.name))));sidebar.append(d);
+ const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+ const external=(title,url)=>{const a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+ const buttonLink=(title,route,primary=false)=>{const a=makeLink(title,route);if(primary)a.className='primary';return a};
+ function currentTopic(route){
+   if(/^\/topics\/[0-5]$/.test(route))return Number(route.slice(-1));
+   const m=route.match(/^\/collections\/categories\/entries\/category_([0-5])$/);if(m)return Number(m[1]);
+   if(route.startsWith('/collections/articles/new?'))return R.topics.findIndex(t=>t[1]===new URLSearchParams(route.split('?')[1]).get('category'));
+   const a=route.match(/^\/collections\/articles\/entries\/(.+)$/);if(a)return T.indexForArticle(articles,decodeURIComponent(a[1]),R.topics);
+   return -1;
  }
- const articleHeading=document.createElement('div');articleHeading.className='edit-side-heading';articleHeading.textContent='04 原创文章';sidebar.append(articleHeading,makeLink('全部文章',R.collection('articles')),makeLink('＋ 新建文章','/collections/articles/new'),makeLink('审核发布','/workflow'));
- function describe(route){const s=specs.find(x=>R.entry(x.group,x.name)===route);if(s)return s.label+' · '+s.location;if(route==='/collections/articles/new')return '新建原创图文文章';if(route==='/workflow')return '草稿、审核与发布';if(route.startsWith('/collections/articles'))return 'Shanghai Insider · 原创文章';return groupLabels[route.split('/')[2]]||'内容管理';}
+ function sidebarContent(){
+   sidebar.replaceChildren();
+   for(const [group,title] of Object.entries(groupLabels)){
+     const d=node('details'),s=node('summary',title);d.append(s);
+     if(group==='categories'){
+       R.topics.forEach(([cn,en],i)=>{
+         const sub=node('details',null,'topic-tree'),head=node('summary',cn+' ('+en+')');
+         sub.dataset.topic=String(i);sub.append(head,makeLink('专题管理 · 文章列表',R.topic(i)),makeLink('首页卡片 / 专题标题与简介',R.entry('categories','category_'+i)),makeLink('＋ 新增'+cn+'文章',R.newArticle(i)));
+         const list=T.list(articles,en);
+         list.slice(0,8).forEach(a=>sub.append(makeLink(a.title,R.entry('articles',a.id))));
+         if(list.length>8)sub.append(makeLink('查看全部 '+list.length+' 篇',R.topic(i)));
+         d.append(sub);
+       });
+     }else specs.filter(x=>x.group===group).forEach(x=>d.append(makeLink(x.label,R.entry(x.group,x.name))));
+     sidebar.append(d);
+   }
+   sidebar.append(node('div','04 原创文章','edit-side-heading'),makeLink('全部文章（含各栏目）',R.collection('articles')),makeLink('＋ 新建文章','/collections/articles/new'),makeLink('审核发布','/workflow'));
+ }
+ function describe(route){
+   const i=currentTopic(route);
+   if(route.startsWith('/topics/'))return 'Shanghai Insider / '+R.topics[i][0]+' · 专题页面及文章';
+   const s=specs.find(x=>R.entry(x.group,x.name)===route);if(s)return s.label+' · '+s.location;
+   if(route.startsWith('/collections/articles/new'))return i>=0?'Shanghai Insider / '+R.topics[i][0]+' / 新建文章':'新建原创图文文章';
+   if(route==='/workflow')return '草稿、审核与发布';
+   if(route.startsWith('/collections/articles/entries/')){const a=articles.find(x=>R.entry('articles',x.id)===route);return a?(i>=0?R.topics[i][0]+' / ':'')+a.title:'原创图文文章';}
+   if(route.startsWith('/collections/articles'))return 'Shanghai Insider · 原创文章';
+   return groupLabels[route.split('/')[2]]||'内容管理';
+ }
+ function pic(a){const d=I.article(a.image,a.category,sections),img=node('img');img.src=new URL(d.src,new URL('../',location.href)).href;img.alt='';img.loading='lazy';img.onerror=()=>{const fallback=new URL(d.fallback,new URL('../',location.href)).href;if(img.src!==fallback)img.src=fallback;};return img}
+ function renderTopic(i){
+   const [cn,en]=R.topics[i],data=sections['category_'+i]||{},list=T.list(articles,en),title=data.title||en;
+   panel.replaceChildren();
+   const switcher=node('nav',null,'topic-switcher actions');
+   R.topics.forEach(([name],n)=>{const a=buttonLink(name,R.topic(n),n===i);switcher.append(a)});panel.append(switcher);
+   const head=node('div',null,'topic-head'),desc=node('div');desc.append(node('small','SHANGHAI INSIDER / '+cn),node('h2',title),node('p',data.intro||''));head.append(desc);
+   const acts=node('div',null,'actions');acts.append(buttonLink('＋ 新增'+cn+'文章',R.newArticle(i),true),buttonLink('编辑栏目卡片及专题标题',R.entry('categories','category_'+i)),external('查看真实专题页面 ↗','../#insider/'+i));head.append(acts);panel.append(head);
+   const cols=node('div',null,'topic-columns'),left=node('section',null,'topic-list'),right=node('section',null,'topic-live');
+   const listHeading=node('div',null,'topic-list-head');listHeading.append(node('h3','已发布文章 · '+list.length+' 篇'),node('p','下列顺序与官网专题默认排序一致。未发布草稿请在审核发布中查看。'));
+   const search=node('input');search.type='search';search.placeholder='搜索本栏目文章';search.setAttribute('aria-label','搜索本栏目文章');listHeading.append(search);left.append(listHeading);
+   const rows=node('div',null,'topic-rows');left.append(rows);
+   function renderRows(){const q=search.value.trim().toLowerCase(),filtered=list.filter(a=>[a.title,a.intro].join(' ').toLowerCase().includes(q));rows.replaceChildren();if(!filtered.length)rows.append(node('p',q?'没有匹配文章。':'本栏目还没有已发布文章，可点击新增。','topic-empty'));for(const a of filtered){const row=node('article',null,'topic-article'),copy=node('div');row.append(pic(a));copy.append(node('h4',a.title),node('p',a.intro),node('small',String(a.date||'')+(a.sample?' · 示例文章':'')));const actions=node('div',null,'actions');actions.append(buttonLink('编辑文章',R.entry('articles',a.id),true),external('官网详情 ↗','../#story/'+encodeURIComponent(a.id)));copy.append(actions);row.append(copy);rows.append(row)}}
+   search.oninput=renderRows;renderRows();
+   right.append(node('h3','当前已发布的专题页面'),node('p','下方直接加载官网原页面，可点击文章查看详情。'));
+   const live=node('iframe');live.title=title+' 官网预览';live.src='../?studio_preview=327#insider/'+i;live.loading='lazy';right.append(live);
+   cols.append(left,right);panel.append(cols);
+   const bottom=node('div',null,'actions');bottom.append(buttonLink('查看审核与草稿','/workflow'),buttonLink('全部原创文章',R.collection('articles')));panel.append(bottom);
+ }
  function position(route,force){
    if(!loaded){frame.src=R.cmsURL(route);loaded=true;return;}
-   try{const w=frame.contentWindow;if(R.normalize(w.location.hash)!==route)w.location.hash=route;else if(force){frame.focus();}}catch{frame.src=R.cmsURL(route);}
+   try{const w=frame.contentWindow;if(R.normalize(w.location.hash)!==route)w.location.hash=route;else if(force)frame.focus();}catch{frame.src=R.cmsURL(route);}
  }
+ function updateSelection(route){
+   sidebar.querySelectorAll('a[data-route]').forEach(a=>{const selected=a.dataset.route===route;a.toggleAttribute('aria-current',selected);if(selected)for(let p=a.parentElement;p&&p!==sidebar;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+   if(activeTopic>=0){const d=sidebar.querySelector('[data-topic="'+activeTopic+'"]');if(d){d.open=true;d.parentElement.open=true;}}
+ }
+ const tools=document.querySelector('.edit-toolbar-actions'),back=buttonLink('返回当前专题','/topics/0');back.id='back-topic';tools.prepend(back);
  function render(){
-   const route=R.normalize(location.hash);
+   const route=R.normalize(location.hash),isTopic=!!route&&route.startsWith('/topics/');
    map.hidden=!!route;edit.hidden=!route;resume.hidden=!last||!!route;
    document.getElementById('nav-map').toggleAttribute('aria-current',!route);
+   document.getElementById('nav-topics').toggleAttribute('aria-current',isTopic);
    document.getElementById('nav-articles').toggleAttribute('aria-current',route==='/collections/articles');
-   document.getElementById('nav-new').toggleAttribute('aria-current',route==='/collections/articles/new');
+   document.getElementById('nav-new').toggleAttribute('aria-current',!!route&&route.startsWith('/collections/articles/new'));
    document.getElementById('nav-workflow').toggleAttribute('aria-current',route==='/workflow');
    if(!route)return;
-   const previous=last;last=route;label.textContent=describe(route);document.getElementById('standalone').href=R.cmsURL(route);
-   sidebar.querySelectorAll('a[data-route]').forEach(a=>{const selected=a.dataset.route===route;a.toggleAttribute('aria-current',selected);if(selected&&a.parentElement.tagName==='DETAILS')a.parentElement.open=true;});
+   const previous=last;last=route;activeTopic=currentTopic(route);label.textContent=describe(route);
+   panel.hidden=!isTopic;frame.hidden=isTopic;help.hidden=isTopic;standalone.hidden=isTopic;reopen.hidden=isTopic;
+   back.hidden=activeTopic<0||isTopic;if(activeTopic>=0)back.href='#'+R.topic(activeTopic);
+   if(isTopic){renderTopic(activeTopic);updateSelection(route);return;}
+   standalone.href=R.cmsURL(route);
+   updateSelection(route);
    if(previous!==route||!loaded)position(route,false);
  }
- document.getElementById('reopen').onclick=()=>{if(last)position(last,true)};
+ reopen.onclick=()=>{if(last&&!last.startsWith('/topics/'))position(last,true)};
  resume.onclick=()=>{if(last)location.hash=last};
+ sidebarContent();
  window.addEventListener('hashchange',render);
  render();
 })();
