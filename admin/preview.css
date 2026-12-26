@@ -2,3 +2,5 @@
 .pv-related{margin:16px 0}.pv-related-item{padding:10px;border:1px solid #ded6c8;background:white;margin:8px 0}.pv-item summary{cursor:pointer;font-weight:600}
 
 .pv-content-block{margin:18px 0}.pv-content-block img{width:100%;height:auto;max-height:600px;object-fit:contain;background:#eee8dc}.pv-content-block figcaption{text-align:center;color:#596b76}
+
+.pv-cover{margin:0 0 14px}.pv-cover img{width:100%;aspect-ratio:16/10;object-fit:cover;max-height:340px}.pv-hero-photo{min-height:330px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background-position:center;background-size:cover}.pv-hero-photo p{color:#e0e8ec}.pv-related-photo{margin:0 0 8px}.pv-related-photo img{width:100%;max-height:180px;object-fit:cover}.pv-live-link{display:inline-block;color:#795a2d;font-size:13px;padding:10px 0}
