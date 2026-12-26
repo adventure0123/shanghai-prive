@@ -29,6 +29,7 @@
      c.setAttribute('data-studio-editor','');
      c.children[0]?.setAttribute('data-studio-toolbar','');
      c.children[1]?.setAttribute('data-studio-content','');
+     const controls=toggle()?.parentElement;if(controls&&c.contains(controls))controls.setAttribute('data-studio-view-controls','');
    }
    const mobile=Boolean(c&&mq.matches);
    document.documentElement.classList.toggle('studio-phone',mobile);

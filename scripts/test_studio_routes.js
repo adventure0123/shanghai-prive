@@ -54,7 +54,7 @@ const removed=[];
 account.clear({removeItem(key){removed.push(key)}});
 assert.deepEqual(removed,['decap-cms-user']);
 assert.ok(html.includes('id="account-dialog"')&&html.includes('id="mobile-sections"')&&html.includes('account.js?v=331'));
-assert.ok(cms.includes('id="studio-phone-tools"')&&cms.includes('cms-mobile.css?v=333')&&cms.includes('cms-mobile.js?v=333'));
+assert.ok(cms.includes('id="studio-phone-tools"')&&cms.includes('cms-mobile.css?v=334')&&cms.includes('cms-mobile.js?v=334'));
 const phoneCss=fs.readFileSync('dist/admin/cms-mobile.css','utf8');
 assert.ok(phoneCss.includes('.Pane2{display:none')&&phoneCss.includes('.Pane1{display:none'));
 console.log('Account controls, scoped sign-out and mobile editor wiring passed');
@@ -80,3 +80,5 @@ assert.ok(fs.readFileSync('dist/admin/config.yml','utf8').includes('public_folde
 console.log('Legacy/new media paths, draft asset resolution and fallback passed');
 
 assert.equal((html.match(/class="nav-icon"/g)||[]).length,5);assert.ok(html.includes('id="drawer-overlay"')&&html.includes('id="drawer-close"')&&html.includes('id="home-outline"'));const studioCss=fs.readFileSync('dist/admin/studio.css','utf8');assert.ok(studioCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&studioCss.includes('@media(min-width:1000px)'));console.log('Mobile-first navigation and drawer layout wiring passed');
+
+assert.ok(phoneCss.includes('grid-template-rows:auto auto!important')&&phoneCss.includes('[data-studio-toolbar]>*')&&phoneCss.includes('height:auto!important;min-height:0!important')&&phoneCss.includes('[data-studio-view-controls]'));assert.ok(html.includes('id="editor-more"'));console.log('Mobile toolbar resets and compact action menu passed');

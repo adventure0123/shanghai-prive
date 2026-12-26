@@ -79,7 +79,10 @@
    sidebar.querySelectorAll('a[data-route]').forEach(a=>{const selected=a.dataset.route===route;a.toggleAttribute('aria-current',selected);if(selected)for(let p=a.parentElement;p&&p!==sidebar;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
    if(activeTopic>=0){const d=sidebar.querySelector('[data-topic="'+activeTopic+'"]');if(d){d.open=true;d.parentElement.open=true;}}
  }
- const tools=document.querySelector('.edit-toolbar-actions'),back=buttonLink('返回当前专题','/topics/0');back.id='back-topic';tools.prepend(back);
+ const tools=document.querySelector('.edit-toolbar-actions'),back=buttonLink('返回专题','/topics/0');back.id='back-topic';tools.prepend(back);
+ const more=document.getElementById('editor-more'),wide=window.matchMedia('(min-width:1000px)');
+ function syncMore(){more.open=wide.matches}syncMore();wide.addEventListener('change',syncMore);
+ more.addEventListener('click',e=>{if(!wide.matches&&e.target.closest('a,button'))more.open=false});
  function render(){
    const route=R.normalize(location.hash),isTopic=!!route&&route.startsWith('/topics/');
    map.hidden=!!route;edit.hidden=!route;resume.hidden=!last||!!route;document.body.classList.toggle('studio-editing',!!route);closeMenu();
@@ -90,7 +93,7 @@
    document.getElementById('nav-workflow').toggleAttribute('aria-current',route==='/workflow');
    if(!route)return;
    const previous=last;last=route;activeTopic=currentTopic(route);label.textContent=describe(route);
-   panel.hidden=!isTopic;frame.hidden=isTopic;help.hidden=isTopic;standalone.hidden=isTopic;reopen.hidden=isTopic;
+   panel.hidden=!isTopic;frame.hidden=isTopic;help.hidden=isTopic;standalone.hidden=isTopic;reopen.hidden=isTopic;more.hidden=isTopic;if(!wide.matches)more.open=false;
    back.hidden=activeTopic<0||isTopic;if(activeTopic>=0)back.href='#'+R.topic(activeTopic);
    if(isTopic){renderTopic(activeTopic);updateSelection(route);return;}
    standalone.href=R.cmsURL(route);

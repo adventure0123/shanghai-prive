@@ -26,7 +26,7 @@
  }
  const entry=(group,name)=>normalize('/collections/'+group+'/entries/'+encodeURIComponent(name));
  const collection=group=>normalize('/collections/'+group);
- const cmsURL=route=>{const r=normalize(route);return r&&!r.startsWith('/topics/')?'cms.html?v=333&target='+encodeURIComponent(r)+'#'+r:null};
+ const cmsURL=route=>{const r=normalize(route);return r&&!r.startsWith('/topics/')?'cms.html?v=334&target='+encodeURIComponent(r)+'#'+r:null};
  const shouldRestore=(target,current,ready,interacted,finished)=>Boolean(target&&ready&&!interacted&&!finished&&target!==current&&(current===null||current==='/collections/homepage'));
  return {groups,topics,topic,newArticle,normalize,entry,collection,cmsURL,shouldRestore};
 });
