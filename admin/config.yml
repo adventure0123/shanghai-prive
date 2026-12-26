@@ -10,12 +10,23 @@ backend:
     delete: '删除文章 {{slug}}'
     uploadMedia: '上传图片 {{path}}'
     deleteMedia: '移除图片 {{path}}'
+logo:
+  src: https://adventure0123.github.io/shanghai-prive/images/studio-logo.svg
+  show_in_header: true
 locale: zh_Hans
 site_url: https://adventure0123.github.io/shanghai-prive/
 display_url: https://adventure0123.github.io/shanghai-prive/
 publish_mode: editorial_workflow
 media_folder: images/uploads
 public_folder: /shanghai-prive/images/uploads
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 80
+  strip_metadata: true
+  width: 1600
 collections:
   - name: articles
     label: 上海原创内容
@@ -45,13 +56,13 @@ collections:
       - {label: 英文摘要, name: intro, widget: text}
       - {label: 英文正文（段落间空一行）, name: body, widget: text}
       - {label: 日期, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD'}
-      - {label: 封面照片, name: image, widget: image, required: false, choose_url: false}
+      - {label: 封面照片, name: image, widget: image, required: false, choose_url: false, hint: '请选择有权公开的原创照片，不得包含患者、私人资料或未经许可的人像。请使用 JPEG、PNG 或 WebP，检查并移除位置等隐私信息。'}
       - label: 更多照片
         name: gallery
         widget: list
         required: false
         fields:
-          - {label: 照片, name: image, widget: image, choose_url: false}
+          - {label: 照片, name: image, widget: image, choose_url: false, hint: '仅上传有权公开的原创照片；确认不含敏感信息。'}
           - {label: 英文图片说明, name: caption, widget: string, required: false}
       - {label: 首页精选, name: featured, widget: boolean, default: false, required: false}
       - {label: 示例内容（原创文章保持关闭）, name: sample, widget: boolean, default: false, required: false}
