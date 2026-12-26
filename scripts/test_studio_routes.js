@@ -53,8 +53,15 @@ const account=require('../admin/account.js');
 const removed=[];
 account.clear({removeItem(key){removed.push(key)}});
 assert.deepEqual(removed,['decap-cms-user']);
-assert.ok(html.includes('id="account-dialog"')&&html.includes('id="mobile-sections"')&&html.includes('account.js?v=330'));
+assert.ok(html.includes('id="account-dialog"')&&html.includes('id="mobile-sections"')&&html.includes('account.js?v=331'));
 assert.ok(cms.includes('id="studio-phone-tools"')&&cms.includes('cms-mobile.css?v=330')&&cms.includes('cms-mobile.js?v=330'));
 const phoneCss=fs.readFileSync('dist/admin/cms-mobile.css','utf8');
 assert.ok(phoneCss.includes('.Pane2{display:none')&&phoneCss.includes('.Pane1{display:none'));
 console.log('Account controls, scoped sign-out and mobile editor wiring passed');
+
+assert.ok(html.includes('id="header-login"')&&html.includes('id="account-login"'));
+assert.equal(account.loginTarget(null),'/collections/articles');
+assert.equal(account.loginTarget('/topics/1'),'/collections/articles');
+assert.equal(account.loginTarget('/collections/articles/new?category=Food%20%26%20Dining'),'/collections/articles/new?category=Food%20%26%20Dining');
+assert.equal(account.loginTarget('/workflow'),'/workflow');
+console.log('Explicit login entries and current-editor preservation passed');
