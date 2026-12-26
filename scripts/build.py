@@ -1,5 +1,5 @@
 # Standard library only. Generate the public article index from Decap JSON files.
-import json, re, shutil, sys
+import hashlib, json, re, shutil, sys
 from pathlib import Path
 from urllib.parse import quote, unquote
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,5 +37,24 @@ if '--dist' in sys.argv:
     dist.mkdir()
     for f in ('index.html','robots.txt','content-studio.html'): shutil.copy2(ROOT/f,dist/f)
     for d in ('admin','assets','images'): shutil.copytree(ROOT/d,dist/d)
+    # Version the config and admin entry together so cached CMS assets cannot load an old schema.
+    admin=dist/'admin'
+    config=(admin/'config.yml').read_bytes()
+    version=hashlib.sha256(config).hexdigest()[:16]
+    config_name=f'config-{version}.yml'
+    (admin/config_name).write_bytes(config)
+    html=(admin/'index.html').read_text(encoding='utf-8')
+    if 'href="config.yml"' not in html: raise ValueError('Missing CMS config link')
+    html=html.replace('href="config.yml"',f'href="{config_name}"')
+    for asset in ('sections.js','previews.js'):
+        html=html.replace(f'src="{asset}"',f'src="{asset}?v=321"')
+    (admin/'index.html').write_text(html,encoding='utf-8')
+    (admin/'editor.html').write_text(html,encoding='utf-8')
+    for name in ('homepage','services','categories','articles','pages','shared'):
+        if not re.search(r'^  - name: '+name+r'\s*
+print(f'Built {len(entries)} articles')
+, config.decode('utf-8'),re.M):
+            raise ValueError('Missing CMS collection: '+name)
+    print('CMS config version:',version,'(six collections verified)')
     (dist/'.nojekyll').touch()
 print(f'Built {len(entries)} articles')
