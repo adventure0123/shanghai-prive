@@ -1,0 +1,33 @@
+# Standard library only. Generate the public article index from Decap JSON files.
+import json, re, shutil, sys
+from pathlib import Path
+from urllib.parse import quote, unquote
+ROOT = Path(__file__).resolve().parents[1]
+CATEGORIES = {'Healthcare','Food & Dining','Attractions','Hotels & Stays','Travel Essentials','Local Experiences'}
+def image_path(value):
+    if not value: return ''
+    value = unquote(str(value))
+    if value.startswith('/shanghai-prive/'): value = value[len('/shanghai-prive/'):]
+    elif value.startswith('/'): value = value[1:]
+    p = Path(value)
+    if not value.startswith('images/uploads/') or '..' in p.parts or p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp','.gif','.avif'} or not (ROOT/p).is_file():
+        raise ValueError('Invalid or missing local image: '+value)
+    return quote(value,safe='/')
+entries=[]
+for file in sorted((ROOT/'articles').glob('*.json')):
+    d=json.loads(file.read_text(encoding='utf-8'))
+    if d['category'] not in CATEGORIES: raise ValueError('Invalid category: '+file.name)
+    for k in ('title','intro','body','date'):
+        if not isinstance(d[k],str) or not d[k].strip(): raise ValueError(f'{file.name}: missing {k}')
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d['date']): raise ValueError('Invalid date: '+file.name)
+    entries.append(dict(id=file.stem,title=d['title'],category=d['category'],intro=d['intro'],body=d['body'],date=d['date'],featured=bool(d.get('featured')),sample=bool(d.get('sample')),image=image_path(d.get('image')),gallery=[dict(image=image_path(x['image']),caption=str(x.get('caption',''))) for x in (d.get('gallery') or [])]))
+entries.sort(key=lambda e:(e['date'],e['id']), reverse=True)
+(ROOT/'assets/articles.generated.js').write_text('window.SHANGHAI_ARTICLES = '+json.dumps(entries,ensure_ascii=True)+';\n',encoding='utf-8')
+if '--dist' in sys.argv:
+    dist=ROOT/'dist'
+    if dist.exists(): shutil.rmtree(dist)
+    dist.mkdir()
+    for f in ('index.html','robots.txt'): shutil.copy2(ROOT/f,dist/f)
+    for d in ('admin','assets','images'): shutil.copytree(ROOT/d,dist/d)
+    (dist/'.nojekyll').touch()
+print(f'Built {len(entries)} articles')

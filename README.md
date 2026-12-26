@@ -7,6 +7,7 @@
 2. Actions → Build and deploy editorial prototype → Run workflow（main）。
 3. 网站地址：https://adventure0123.github.io/shanghai-prive/
 4. 后台地址：https://adventure0123.github.io/shanghai-prive/admin/
+5. 仅本地预览可打开 index.html；发布新内容后需要 Actions 重新生成文章索引。
 
 ## OAuth（后台登录）
 GitHub Pages 不运行服务器代码。使用 Cloudflare Worker 认证中转（免费额度内无托管费，无需 VPS）。
@@ -18,4 +19,4 @@ GitHub Pages 不运行服务器代码。使用 Cloudflare Worker 认证中转（
 6. 访问 /admin/，登录，测试草稿、发布、图片上传。发布后等待 Actions 完成再刷新。
 
 ## 内容
-文章保存为 articles/*.json，照片保存在 images/uploads/。使用压缩的 JPG/WebP，并移除敏感 EXIF 信息。英文标题、摘要和正文需人工审核。暂不支持 AI 翻译及大型视频。运行 python3 scripts/build.py --dist 生成站点。参考照片外链可能失效，备用 SVG 为示意图。GitHub Pages 仅用于非商业原型测试。
+文章保存为 articles/*.json，照片保存在 images/uploads/。使用压缩的 JPG/WebP，并移除敏感 EXIF 信息。中文笔记只存于公开仓库，不显示在官网。英文标题、摘要和正文需人工审核。暂不支持 AI 翻译及大型视频。运行 python3 scripts/build.py --dist 生成站点。参考照片外链可能失效，备用 SVG 为示意图。GitHub Pages 仅用于非商业原型测试。

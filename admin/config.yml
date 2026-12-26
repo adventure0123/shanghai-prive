@@ -1,0 +1,57 @@
+backend:
+  name: github
+  repo: adventure0123/shanghai-prive
+  branch: main
+  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: '新增文章 {{slug}}'
+    update: '更新文章 {{slug}}'
+    delete: '删除文章 {{slug}}'
+    uploadMedia: '上传图片 {{path}}'
+    deleteMedia: '移除图片 {{path}}'
+locale: zh_Hans
+site_url: https://adventure0123.github.io/shanghai-prive/
+display_url: https://adventure0123.github.io/shanghai-prive/
+publish_mode: editorial_workflow
+media_folder: images/uploads
+public_folder: /shanghai-prive/images/uploads
+collections:
+  - name: articles
+    label: 上海原创内容
+    label_singular: 文章
+    folder: articles
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{title}} · {{category}}'
+    editor:
+      preview: false
+    fields:
+      - {label: 英文标题, name: title, widget: string}
+      - {label: 中文素材笔记（公开仓库，勿填私人资料）, name: chinese_notes, widget: text, required: false}
+      - label: 栏目
+        name: category
+        widget: select
+        options:
+          - {label: '医疗健康', value: 'Healthcare'}
+          - {label: '美食餐厅', value: 'Food & Dining'}
+          - {label: '旅游景点', value: 'Attractions'}
+          - {label: '酒店住宿', value: 'Hotels & Stays'}
+          - {label: '旅行指南', value: 'Travel Essentials'}
+          - {label: '本地体验', value: 'Local Experiences'}
+      - {label: 英文摘要, name: intro, widget: text}
+      - {label: 英文正文（段落间空一行）, name: body, widget: text}
+      - {label: 日期, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD'}
+      - {label: 封面照片, name: image, widget: image, required: false, choose_url: false}
+      - label: 更多照片
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - {label: 照片, name: image, widget: image, choose_url: false}
+          - {label: 英文图片说明, name: caption, widget: string, required: false}
+      - {label: 首页精选, name: featured, widget: boolean, default: false, required: false}
+      - {label: 示例内容（原创文章保持关闭）, name: sample, widget: boolean, default: false, required: false}
