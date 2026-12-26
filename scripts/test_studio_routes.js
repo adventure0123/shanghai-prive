@@ -92,3 +92,24 @@ assert.equal(R.navigationState('/collections/articles','/collections/articles',f
 assert.equal(R.isCMSRoute('/topics/1'),false);
 assert.ok(cms.includes('cms-bridge.js?v=336')&&html.includes('workspace.js?v=336'));
 console.log('Direct entry navigation, authentication fallback and single-selection sync passed');
+
+const embedded=require('../admin/cms-embedded.js');
+for(const group of R.groups)assert.equal(embedded.collection('#/collections/'+group),group);
+assert.equal(embedded.collection('#/collections/articles/entries/test'),null);
+assert.equal(embedded.collection('#/collections/articles/new'),null);
+assert.equal(embedded.duplicateHeader('#/workflow'),true);
+assert.equal(embedded.duplicateHeader('#/deploys'),false);
+assert.equal(embedded.quickNew(' 快速新建 '),true);
+assert.equal(embedded.quickNew('媒体'),false);
+// Exercise the marker selection with the native Collection DOM structure.
+function element(tag,children=[],href=null){return {tagName:tag,children,attrs:{},parentElement:null,nextElementSibling:null,setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return k==='href'?href:this.attrs[k]},querySelectorAll(q){const all=this.children.flatMap(c=>[c,...c.querySelectorAll(q)]);return all.filter(c=>q==='a[href]'?c.tagName==='A'&&c.getAttribute('href'):q==='input'?c.tagName==='INPUT':false)},querySelector(q){return this.querySelectorAll(q)[0]||null}}}
+const nav=element('UL',R.groups.map(g=>element('LI',[element('A',[],'#/collections/'+g)]))),heading=element('H2'),input=element('INPUT'),search=element('DIV',[input]),aside=element('ASIDE',[heading,search,nav]),main=element('MAIN'),layout=element('DIV',[aside,main]);
+aside.nextElementSibling=main;aside.parentElement=layout;
+const fake={querySelectorAll(q){return q==='aside'?[aside]:[]}};
+embedded.apply(fake);
+assert.ok(Object.hasOwn(nav.attrs,'data-studio-duplicate')&&Object.hasOwn(heading.attrs,'data-studio-duplicate'));
+assert.ok(!Object.hasOwn(aside.attrs,'data-studio-duplicate')&&!Object.hasOwn(search.attrs,'data-studio-duplicate')&&!Object.hasOwn(main.attrs,'data-studio-duplicate'));
+assert.ok(Object.hasOwn(main.attrs,'data-studio-collection-main'));
+assert.ok(cms.includes('cms-embedded.css?v=337')&&cms.includes('cms-embedded.js?v=337'));
+const unified=fs.readFileSync('dist/admin/cms-embedded.css','utf8');assert.ok(unified.includes('html.studio-unified-nav [data-studio-duplicate]')&&unified.includes('padding-left:0!important'));
+console.log('Unified embedded navigation, preserved native search and full-width entry list passed');

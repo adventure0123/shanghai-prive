@@ -37,6 +37,7 @@ jobs:
           node --check admin/cms-mobile.js
           node --check admin/topic-catalog.js
           node --check admin/cms-bridge.js
+          node --check admin/cms-embedded.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,17 @@
+
+/* Only the embedded workbench is simplified. Standalone CMS is untouched. */
+html.studio-unified-nav [data-studio-duplicate]{display:none!important}
+html.studio-unified-nav [data-studio-collection-layout]{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;margin:12px!important}
+html.studio-unified-nav [data-studio-collection-search]{box-sizing:border-box!important;position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;max-height:none!important;padding:8px 0!important;z-index:5}
+html.studio-unified-nav [data-studio-collection-main]{box-sizing:border-box!important;padding-left:0!important;width:100%!important;min-width:0!important}
+html.studio-unified-nav [data-studio-native-header]>div{box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0!important;padding:4px 12px!important}
+html.studio-unified-nav [data-studio-native-header] nav{min-width:0!important}
+html.studio-unified-nav [data-studio-native-header] nav ul{padding:0!important;gap:5px!important;justify-content:flex-start!important}
+html.studio-unified-nav [data-studio-native-header] nav button{min-height:44px!important;padding:6px 10px!important}
+@media(max-width:799px){
+ html.studio-unified-nav [data-studio-collection-layout]{margin:8px!important;gap:8px!important}
+ html.studio-unified-nav [data-studio-native-header]>div{padding:2px 8px!important}
+ html.studio-unified-nav [data-studio-native-header] nav button{font-size:13px!important}
+ html.studio-unified-nav [data-studio-native-header]>div>div:last-child{min-width:0!important}
+}
+@media(min-width:800px){html.studio-unified-nav [data-studio-collection-layout]{margin:18px 22px!important}}
