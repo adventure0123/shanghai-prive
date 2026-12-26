@@ -2,7 +2,7 @@ backend:
   name: github
   repo: adventure0123/shanghai-prive
   branch: main
-  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  base_url: https://shanghai-prive-oauth.yuanjianwei91.workers.dev
   auth_endpoint: auth
   commit_messages:
     create: '新增文章 {{slug}}'
