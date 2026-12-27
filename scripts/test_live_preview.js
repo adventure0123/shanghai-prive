@@ -152,8 +152,13 @@ console.log('Direct hospital websites, clean images, licensed photo credits and 
 
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
 assert.ok(main.innerHTML.indexOf('id="health-hospitals"')<main.innerHTML.indexOf('id="health-faq"'));
-assert.equal((main.innerHTML.match(/class="health-faq-item"/g)||[]).length,8);
-assert.ok(main.innerHTML.includes('Are the prices on this website final hospital quotes?')&&main.innerHTML.includes('Are the hospitals listed here Shanghai Privé partners?'));
+assert.equal((main.innerHTML.match(/class="health-faq-item"/g)||[]).length,15);
+assert.equal((main.innerHTML.match(/class="health-faq-choice"/g)||[]).length,4);
+assert.equal((main.innerHTML.match(/class="health-faq-panel"/g)||[]).length,4);
+assert.ok(main.innerHTML.includes('Planning Your Visit')&&main.innerHTML.includes('Costs &amp; Insurance')&&main.innerHTML.includes('Medical Records &amp; Follow-up'));
+assert.ok(main.innerHTML.includes('Can I receive an itemized cost estimate?')&&main.innerHTML.includes('Can a family member accompany me?'));
+assert.ok(!main.innerHTML.includes('Are the hospitals listed here Shanghai Privé partners?'));
+assert.ok(main.innerHTML.includes('implant, crown materials and additional treatment excluded'));
 window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{faq_title:'Draft FAQ',health_faq:[{question:'Draft question <script>',answer:'Draft answer',source:'javascript:alert(1)'}]}}});
 assert.ok(main.innerHTML.includes('Draft FAQ')&&main.innerHTML.includes('Draft question &lt;script&gt;')&&main.innerHTML.includes('Draft answer')&&!main.innerHTML.includes('javascript:alert(1)'));
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});

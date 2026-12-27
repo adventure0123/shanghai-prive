@@ -118,3 +118,6 @@ The three previously empty hospital cards now link directly to their official pu
 
 ## Healthcare FAQ
 An eight-question, editable Healthcare-only accordion follows the hospital directory and precedes the existing CTA. It focuses on provider differences, price scope, language, insurance, records, independent directory status and the preview's current service boundaries. Uses municipal and CDC references; no new promotional Shanghai overview, US savings comparison, booking or payment features. The global FAQ remains unchanged.
+
+## Categorized Healthcare FAQ
+Four native radio-controlled categories, fifteen questions, responsive two-by-two mobile and four-column desktop selectors, independently expandable answers. Editors choose a category for each question. No promotional overview added. Implant fee exclusions remain next to the price, and directory independence is stated in Privacy & Terms. No actual appointment, pricing, insurance, translation or follow-up service commitments are implied by the informational preview.

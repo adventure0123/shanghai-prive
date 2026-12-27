@@ -386,55 +386,112 @@
   "concierge_image": "",
   "concierge_note": "Non-clinical support is subject to availability and confirmation. Medical advice, diagnosis and treatment remain the responsibility of licensed clinicians.",
   "faq_title": "Frequently Asked Questions",
-  "faq_intro": "Practical answers about healthcare information, costs and international patient services.",
+  "faq_intro": "Practical information about medical visits, costs, language support and records.",
   "health_faq": [
     {
+      "category": "planning",
+      "question": "Can international patients access public hospitals in Shanghai?",
+      "answer": "Some public hospitals have international outpatient departments and published international patient services. Access requirements and available specialties vary by institution.",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "source_label": "Shanghai international medical directory"
+    },
+    {
+      "category": "planning",
       "question": "What is the difference between a public hospital's international department and a private international hospital?",
       "answer": "International departments are part of public hospitals. Private international hospitals operate under a different service model. Fees, specialist availability, language services and insurance arrangements differ by institution and department.",
       "source": "https://english.shanghai.gov.cn/en-ServiceGuide/20250819/582682e5d2c6473cb88ecad51a48dab4.html",
       "source_label": "Shanghai municipal service guide"
     },
     {
-      "question": "Are the prices on this website final hospital quotes?",
-      "answer": "No. They are USD equivalents of published reference fees from different institutions. The listed fee may cover only one service or component, rather than the complete cost of care. The institution is responsible for confirming its current fees and inclusions.",
+      "category": "planning",
+      "question": "How far in advance should medical appointments be arranged?",
+      "answer": "There is no single lead time. Availability depends on the hospital, specialty and type of consultation. The hospital can confirm its current scheduling requirements; Shanghai Privé does not guarantee appointment availability.",
+      "source": "",
+      "source_label": ""
+    },
+    {
+      "category": "planning",
+      "question": "What medical documents should I prepare?",
+      "answer": "Documentation requirements vary by institution and clinical need. Ask the treating institution and your own clinician which records, identification and translations are appropriate. Do not send private medical records through this preview.",
       "source": "https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html",
-      "source_label": "CDC guidance on costs"
+      "source_label": "CDC guidance on medical records"
     },
     {
-      "question": "Does a dental implant reference fee include the implant and crown?",
-      "answer": "The listed Shanghai public-hospital service fee cap is not an all-inclusive implant price. Implant and crown materials and any additional treatment are excluded from that reference.",
-      "source": "https://ybj.sh.gov.cn/qtwj/20230406/ad675d991c5847629d2b9e6f2d586610.html",
-      "source_label": "Published Shanghai fee policy"
-    },
-    {
-      "question": "Is English-language support available at every hospital?",
-      "answer": "Language support varies by institution, department and staff availability. Published language information in the directory is not a guarantee of English-speaking clinicians or interpretation at every visit.",
+      "category": "costs",
+      "question": "Are international patients charged differently?",
+      "answer": "Fees can differ between standard outpatient departments, international departments and private hospitals. The published reference prices on this site are not necessarily the rates for every patient or department.",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "source_label": "Shanghai international medical directory"
     },
     {
+      "category": "costs",
+      "question": "Can I receive an itemized cost estimate?",
+      "answer": "A hospital may be able to provide a written estimate. Confirm which consultations, tests, materials and other charges are included. Prices on this site are published reference fees, not individual quotes.",
+      "source": "",
+      "source_label": ""
+    },
+    {
+      "category": "costs",
+      "question": "Are medical expenses separate from concierge fees?",
+      "answer": "Medical charges and non-clinical concierge fees are distinct. Any future concierge fees and inclusions would be disclosed separately; this informational preview does not accept payments or provide a confirmed service quote.",
+      "source": "",
+      "source_label": ""
+    },
+    {
+      "category": "costs",
       "question": "Can I use my U.S. health insurance in Shanghai?",
       "answer": "Coverage depends on your individual insurance policy, the provider and the type of care. Direct billing and reimbursement are not the same, and overseas care may be excluded. An insurer can confirm applicable coverage and exclusions.",
       "source": "https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html",
       "source_label": "CDC guidance on insurance"
     },
     {
-      "question": "Are English-language reports and medical records available?",
+      "category": "support",
+      "question": "Is English-language assistance available?",
+      "answer": "Language support varies by institution, department and staff availability. Published language information in the directory is not a guarantee of English-speaking clinicians or interpretation at every visit.",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "source_label": "Shanghai international medical directory"
+    },
+    {
+      "category": "support",
+      "question": "Can I choose my own hospital and specialist?",
+      "answer": "The directory is informational and does not restrict your choices. Clinical decisions and provider suitability should be discussed with licensed clinicians; availability is determined by the institution.",
+      "source": "",
+      "source_label": ""
+    },
+    {
+      "category": "support",
+      "question": "What does Shanghai Privé's concierge concept include?",
+      "answer": "The concept covers non-clinical information and coordination, including language support resources and local logistics. The website is an informational preview; actual service availability and terms are not yet confirmed.",
+      "source": "",
+      "source_label": ""
+    },
+    {
+      "category": "support",
+      "question": "Can a family member accompany me?",
+      "answer": "Companion and visitor policies depend on the hospital, department and examination. The institution can confirm its current rules.",
+      "source": "",
+      "source_label": ""
+    },
+    {
+      "category": "records",
+      "question": "Can I receive my medical reports in English?",
       "answer": "Report formats, translation policies and record access vary by institution. Complete medical records are important for continuity of care; the treating clinician can clarify what documentation is available and what follow-up is necessary.",
       "source": "https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html",
       "source_label": "CDC guidance on continuity of care"
     },
     {
-      "question": "Are the hospitals listed here Shanghai Privé partners?",
-      "answer": "No partnership is implied by inclusion. The directory is an independent editorial resource based on public information; it is not a ranking or a recommendation for individual medical care.",
+      "category": "records",
+      "question": "What happens if my results are not ready before I leave Shanghai?",
+      "answer": "Result delivery times and remote access vary. Ask the treating institution how results are issued, who will explain them and whether a follow-up appointment is needed.",
       "source": "",
       "source_label": ""
     },
     {
-      "question": "What does Shanghai Privé currently provide?",
-      "answer": "This website is an informational preview of non-clinical concierge concepts, published price references and hospital profiles. It does not accept bookings or payments, transmit inquiries, or provide medical advice. Any future service scope and availability would require separate confirmation.",
-      "source": "",
-      "source_label": ""
+      "category": "records",
+      "question": "How is follow-up care handled after I return home?",
+      "answer": "Continuity of care should be discussed with the treating clinician and your clinician at home. The website does not provide clinical follow-up or monitor medical results.",
+      "source": "https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html",
+      "source_label": "CDC guidance on continuity of care"
     }
   ]
 }

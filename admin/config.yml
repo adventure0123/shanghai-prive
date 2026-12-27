@@ -366,6 +366,15 @@ collections:
             name: health_faq
             widget: list
             fields:
+              - label: "问题分类"
+                name: category
+                widget: select
+                default: planning
+                options:
+                  - {label: "就医前准备", value: planning}
+                  - {label: "费用与保险", value: costs}
+                  - {label: "语言与礼宾支持", value: support}
+                  - {label: "医疗报告与后续支持", value: records}
               - {label: "问题（英文）", name: question, widget: string}
               - {label: "回答（英文）", name: answer, widget: text}
               - {label: "参考资料链接（可选，HTTPS）", name: source, widget: string, required: false}
