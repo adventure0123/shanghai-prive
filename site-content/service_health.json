@@ -53,46 +53,201 @@
   "card_button": "DISCOVER MORE →",
   "button": "REQUEST INFORMATION",
   "price_title": "Healthcare Costs & Transparent Pricing",
-  "price_intro": "Explore indicative prices for common healthcare visits and examinations in Shanghai.",
+  "price_intro": "Approximate USD equivalents of published Shanghai hospital fees (Dec 25, 2026 exchange rate). Rates are provider- and service-specific; additional consultation, anesthesia, materials or other charges may apply. Confirm current fees with the hospital.",
   "prices": [
     {
-      "title": "General doctor visit",
-      "unit": "Per visit",
-      "price": "$70–$115"
+      "category": "Consultations & health checkups",
+      "title": "General outpatient consultation",
+      "unit": "Per visit · CPT rate",
+      "price": "$45–$149",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
     },
     {
-      "title": "Specialist visit",
-      "unit": "Per visit",
-      "price": "$115–$215"
+      "category": "Consultations & health checkups",
+      "title": "Expert outpatient consultation",
+      "unit": "Per visit · CPT rate",
+      "price": "$179–$298",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
     },
     {
-      "title": "Basic health screening",
-      "unit": "Per package",
-      "price": "From $545"
+      "category": "Consultations & health checkups",
+      "title": "Comprehensive health checkup",
+      "unit": "Per package · published men's and women's packages",
+      "price": "$733–$986",
+      "source": "Ruijin Hospital · International Department",
+      "source_url": "https://rjvpn2.rjh.com.cn/2018RJPortal/doc/2025/08/18/71659.shtml"
     },
     {
-      "title": "Low-dose chest CT",
-      "unit": "Per scan",
-      "price": "$170–$260"
+      "category": "Imaging & ultrasound",
+      "title": "CT without contrast",
+      "unit": "One body region · CPT rate",
+      "price": "$224",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
     },
     {
-      "title": "Echocardiography",
-      "unit": "Per examination",
-      "price": "$215–$285"
+      "category": "Imaging & ultrasound",
+      "title": "CT with contrast",
+      "unit": "One body region · CPT rate",
+      "price": "$445",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
     },
     {
-      "title": "Dental exam and cleaning",
-      "unit": "Per session",
-      "price": "$85–$145"
+      "category": "Imaging & ultrasound",
+      "title": "MRI without contrast",
+      "unit": "One body region · CPT rate",
+      "price": "$522",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
     },
     {
-      "title": "Upper endoscopy and colonoscopy",
-      "unit": "Combined package",
-      "price": "$715–$1,000"
+      "category": "Imaging & ultrasound",
+      "title": "MRI with contrast",
+      "unit": "One body region · CPT rate",
+      "price": "$597",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Imaging & ultrasound",
+      "title": "Two-view X-ray",
+      "unit": "One body region · CPT rate",
+      "price": "$52",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Imaging & ultrasound",
+      "title": "Single-organ ultrasound",
+      "unit": "Per exam · CPT rate",
+      "price": "$148",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Imaging & ultrasound",
+      "title": "Doppler echocardiogram",
+      "unit": "Per exam · CPT rate",
+      "price": "$395",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "12-lead ECG",
+      "unit": "Per exam · CPT rate",
+      "price": "$54",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "24-hour Holter ECG",
+      "unit": "Per exam · CPT rate",
+      "price": "$284",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "Complete blood count (CBC)",
+      "unit": "Per test · CPT rate",
+      "price": "$16",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "Liver function panel (8 tests)",
+      "unit": "Per panel · CPT rate",
+      "price": "$84",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "Kidney function panel",
+      "unit": "Per panel · CPT rate",
+      "price": "$34",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "Blood glucose",
+      "unit": "Per test · CPT rate",
+      "price": "$11",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Heart & laboratory tests",
+      "title": "Electrolyte panel (4 tests)",
+      "unit": "Per panel · CPT rate",
+      "price": "$36",
+      "source": "Shanghai International Medical Center",
+      "source_url": "https://simc.aioclinic.com/zh-CN/serviceGuide/price"
+    },
+    {
+      "category": "Digestive health & other tests",
+      "title": "H. pylori breath test",
+      "unit": "Per test · public item fee",
+      "price": "$19",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Digestive health & other tests",
+      "title": "Upper GI endoscopy",
+      "unit": "Base examination fee only",
+      "price": "$57",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Digestive health & other tests",
+      "title": "Lower GI endoscopy",
+      "unit": "Base examination fee only",
+      "price": "$64",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Digestive health & other tests",
+      "title": "Bone density measurement",
+      "unit": "Per exam · public item fee",
+      "price": "$15",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Dental services",
+      "title": "Supragingival dental scaling",
+      "unit": "Per tooth · public item fee",
+      "price": "$1.49",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Dental services",
+      "title": "Dental polishing",
+      "unit": "Per tooth · public item fee",
+      "price": "$1.04",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Dental services",
+      "title": "Direct bonded tooth restoration",
+      "unit": "Per tooth · public item fee",
+      "price": "$43",
+      "source": "Xinhua Hospital · Standard public tariff",
+      "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
     }
   ],
-  "price_note": "Indicative USD estimates, rounded from WakaChina’s 2026 published reference for international departments of Shanghai tertiary public hospitals. These are not Shanghai Privé quotes or confirmed hospital tariffs. Actual fees, inclusions and exchange rates vary. Consult the hospital for a current quote; tests should be selected with a licensed clinician.",
-  "price_source": "https://wakachina.com/pages/china-medical-escort-service",
   "hospitals_title": "International Healthcare in Shanghai",
   "hospitals_intro": "Explore public hospitals with international departments and international hospitals listed by Shanghai’s health authorities.",
   "hospitals": [

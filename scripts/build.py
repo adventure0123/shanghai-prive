@@ -107,7 +107,7 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in cms: raise ValueError('Missing CMS config link')
     cms=cms.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=346"')
+        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=347"')
     (admin/'cms.html').write_text(version_content(cms),encoding='utf-8')
     # All public admin URLs use one persistent workspace. The CMS is embedded separately.
     html=(admin/'index.html').read_text(encoding='utf-8')

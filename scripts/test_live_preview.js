@@ -75,7 +75,7 @@ console.log('Bund-only default carousel passed');
 
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
 assert.ok(main.innerHTML.includes('health-price-table')&&main.innerHTML.includes('Estimated price (USD)')&&main.innerHTML.includes('health-hospital-grid'));
-assert.ok(main.innerHTML.includes('$70–$115')&&main.innerHTML.includes('Ruijin Hospital'));
+assert.ok(main.innerHTML.includes('$45–$149')&&main.innerHTML.includes('Ruijin Hospital'));
 window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{prices:[{title:'Draft exam',unit:'Per visit',price:'$90'}],hospitals:[{title:'Draft institution',type:'Public',description:'Draft detail',url:'javascript:alert(1)',image:'images/uploads/draft.webp'}]}}});
 assert.ok(main.innerHTML.includes('Draft exam')&&main.innerHTML.includes('$90')&&main.innerHTML.includes('Draft institution')&&main.innerHTML.includes('images/uploads/draft.webp'));
 assert.ok(!main.innerHTML.includes('javascript:alert(1)'));
@@ -94,3 +94,11 @@ assert.ok(main.innerHTML.includes('images/uploads/draft-wide.webp')&&main.innerH
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});
 assert.ok(main.innerHTML.includes('class="service-detail"')&&!main.innerHTML.includes('concierge-grid'));
 console.log('Healthcare wide image, six visible cards, preserved guide links, independent draft preview and other service pages passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
+const costs=main.innerHTML.split('id="health-costs"')[1].split('id="health-hospitals"')[0];
+assert.ok(costs.includes('Shanghai International Medical Center')&&costs.includes('Ruijin Hospital')&&costs.includes('Xinhua Hospital'));
+assert.ok(costs.includes('MRI without contrast')&&costs.includes('health-price-category'));
+assert.ok(!costs.includes('WakaChina')&&!costs.includes('wakachina.com')&&!costs.includes('Price reference (2026)'));
+assert.equal(window.SHANGHAI_CONTENT.service_health.prices.length,24);
+console.log('Expanded official hospital price guide with per-row source links passed');

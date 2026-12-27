@@ -319,15 +319,12 @@ collections:
             name: prices
             widget: list
             fields:
+              - {label: "分组名称（相邻同组自动合并标题）", name: category, widget: string, required: false}
               - {label: "项目英文名称", name: title, widget: string}
-              - {label: "计费单位", name: unit, widget: string}
+              - {label: "计费单位及费用范围", name: unit, widget: string}
               - {label: "美元参考价（USD）", name: price, widget: string}
-          - label: "价格参考口径及说明"
-            name: price_note
-            widget: text
-          - label: "价格来源链接（HTTPS）"
-            name: price_source
-            widget: string
+              - {label: "价格发布机构及收费类型", name: source, widget: string, required: false}
+              - {label: "医院官方公示链接（HTTPS）", name: source_url, widget: string, required: false}
           - label: "国际医疗机构标题"
             name: hospitals_title
             widget: string

@@ -97,3 +97,6 @@ Adds two editable sections to Healthcare Experience, preserving the original ser
 
 ## Healthcare concierge card layout
 Healthcare Experience now uses a wide editable image followed by six visible icon cards, the unchanged USD cost guide and independent hospital directory. The dedicated image falls back to the existing healthcare photo. Existing related articles remain linked; new CMS controls expose icons, introductory text, and the wide image. Non-clinical scope note is retained at the bottom. Travel and concierge service layouts are unchanged.
+
+## Official hospital price refresh
+Replaced the WakaChina-based estimates and footer reference with 24 factual, independently translated line items from Shanghai International Medical Center's published CPT fee schedule, Ruijin Hospital International Department's published checkup package, and Xinhua Hospital's standard public fee schedule. USD approximations use the 2026-12-25 official midpoint of 6.7004 CNY/USD, nearest whole USD (two decimals under $5). Public item fees are not international department packages or full visit totals. Each line retains its official source and fee basis; the intro explains exchange and additional charges. No clinical recommendations or booking functionality added.
