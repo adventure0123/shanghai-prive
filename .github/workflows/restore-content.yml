@@ -29,6 +29,10 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r scripts/requirements-media.txt
       - name: Verify and prepare content restoration
         env:
           TARGET: ${{ inputs.target_sha }}

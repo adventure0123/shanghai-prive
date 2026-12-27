@@ -70,6 +70,10 @@ if '--dist' in sys.argv:
     dist.mkdir()
     for f in ('index.html','robots.txt','content-studio.html'): shutil.copy2(ROOT/f,dist/f)
     for d in ('admin','assets','images'): shutil.copytree(ROOT/d,dist/d)
+    # Bake the watermark into every uploaded raster image delivered by Pages.
+    # The source Git tree stays unchanged for version recovery.
+    from watermark_media import watermark_directory
+    print('Watermarked uploaded photos:',watermark_directory(dist/'images/uploads'))
     # Preview page is derived from the exact deployed site HTML, never a second design.
     def version_content(html):
         for asset in ('site-content.generated.js','articles.generated.js'):

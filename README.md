@@ -77,3 +77,6 @@ GitHub Pages 不运行服务器代码。使用 Cloudflare Worker 认证中转（
 
 ## V3.3.8 About 创立故事
 About 增加英文创立故事、可选照片及品牌愿景。全部可在独立页面 About 编辑并使用同源预览。未提供照片时不展示照片区。文案依据用户提供的背景撰写，避免承诺医疗费用、疗效或未核实合作关系；照片需有公开授权且不得包含私人或患者信息。
+
+## V3.3.9 自动品牌水印
+在生产构建中使用 Pillow 将 SHANGHAI PRIVÉ 字样实际合成至 dist/images/uploads 内所有 JPEG、PNG、WebP、GIF、AVIF 上传照片的右下角。现有照片及后续发布自动处理；GIF 保留动画。原始仓库文件不覆盖，恢复工作流也使用相同构建依赖。外部参考图、SVG、Logo 不冒用品牌所有权。公开 GitHub 仓库及历史仍可访问未加水印原件；水印无法彻底防盗，媒体库/尚未发布草稿可能仍显示原图。仅上传有公开授权的非敏感照片。安装依赖：python3 -m pip install -r scripts/requirements-media.txt。
