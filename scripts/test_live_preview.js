@@ -61,3 +61,10 @@ location.hash='#privacy';window.SHANGHAI_RENDER();
 assert.ok(main.innerHTML.includes('Shanghai Privé does not provide medical advice or treatment.'));
 assert.ok(main.innerHTML.includes('third-party reference image'));
 console.log('Clean About layout and retained service scope in Privacy & Terms passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#home'});
+assert.ok(main.innerHTML.includes('hero-images')&&main.innerHTML.includes('data-hero-next'));
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#home',draft:{kind:'section',name:'home_hero',fields:{image:'',slides:[{image:'images/uploads/one.webp'},{image:'images/uploads/two.webp'}]}}});
+assert.ok(main.innerHTML.includes('images/uploads/one.webp')&&main.innerHTML.includes('images/uploads/two.webp'));
+assert.equal((main.innerHTML.match(/class="hero-slide/g)||[]).length,2);
+console.log('Homepage carousel and editable slide list passed');

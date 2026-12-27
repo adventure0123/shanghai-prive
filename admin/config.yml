@@ -68,6 +68,18 @@ collections:
             required: false
             choose_url: false
             hint: "留空保留原参考图；仅使用有权公开、不含私人信息的原创照片。"
+          - label: "轮播照片（按顺序，最多 8 张）"
+            name: slides
+            widget: list
+            required: false
+            max: 8
+            hint: "留空使用默认四张参考图。填写后使用自选图片；首屏背景图如已设置会排在第一张，总共最多八张。"
+            fields:
+              - label: "照片"
+                name: image
+                widget: image
+                required: true
+                choose_url: false
           - label: "金色按钮文字（跳转咨询）"
             name: primary_button
             widget: string
