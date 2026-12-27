@@ -246,6 +246,14 @@
       "price": "$43",
       "source": "Xinhua Hospital · Standard public tariff",
       "source_url": "https://www.xinhuamed.com.cn/med/wujia.html"
+    },
+    {
+      "category": "Dental services",
+      "title": "Single-tooth dental implant",
+      "unit": "Per tooth · 2023 Shanghai public-hospital service fee cap; implant, crown materials and additional treatment excluded",
+      "price": "Up to $766",
+      "source": "Shanghai Municipal Healthcare Security Bureau · 2023 published policy",
+      "source_url": "https://ybj.sh.gov.cn/qtwj/20230406/ad675d991c5847629d2b9e6f2d586610.html"
     }
   ],
   "hospitals_title": "International Healthcare in Shanghai",

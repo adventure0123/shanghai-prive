@@ -100,5 +100,6 @@ const costs=main.innerHTML.split('id="health-costs"')[1].split('id="health-hospi
 assert.ok(costs.includes('Shanghai International Medical Center')&&costs.includes('Ruijin Hospital')&&costs.includes('Xinhua Hospital'));
 assert.ok(costs.includes('MRI without contrast')&&costs.includes('health-price-category'));
 assert.ok(!costs.includes('WakaChina')&&!costs.includes('wakachina.com')&&!costs.includes('Price reference (2026)'));
-assert.equal(window.SHANGHAI_CONTENT.service_health.prices.length,24);
+assert.equal(window.SHANGHAI_CONTENT.service_health.prices.length,25);
+assert.ok(costs.includes('Single-tooth dental implant')&&costs.includes('Up to $766')&&costs.includes('implant, crown materials and additional treatment excluded'));
 console.log('Expanded official hospital price guide with per-row source links passed');
