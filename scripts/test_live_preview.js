@@ -52,3 +52,12 @@ assert.ok(main.innerHTML.includes('images/uploads/portrait.webp')&&main.innerHTM
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
 assert.ok(main.innerHTML.includes('about-vision-photo'));
 console.log('Persistent portrait slot, editable wide vision photo and shared preview passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
+assert.ok(main.innerHTML.includes('about-vision-photo'));
+assert.ok(!main.innerHTML.includes('Shanghai skyline · Reference image'));
+assert.ok(!main.innerHTML.includes('Business credentials and provider partnerships have not yet been verified.'));
+location.hash='#privacy';window.SHANGHAI_RENDER();
+assert.ok(main.innerHTML.includes('Shanghai Privé does not provide medical advice or treatment.'));
+assert.ok(main.innerHTML.includes('third-party reference image'));
+console.log('Clean About layout and retained service scope in Privacy & Terms passed');
