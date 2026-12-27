@@ -67,10 +67,31 @@ const relatedCards=ids=>{
 };
 const safeExternal=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const healthSource=(url,label)=>{const href=safeExternal(url);return href?'<a class="health-source" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''};
-const healthPriceRows=prices=>{let previous='';return prices.map(p=>{const category=String(p.category||''),group=category&&category!==previous?'<tr class="health-price-category"><th colspan="2" scope="colgroup">'+esc(category)+'</th></tr>':'';previous=category;return group+'<tr><th scope="row">'+esc(p.title)+'<small>'+esc(p.unit)+'</small>'+(p.source?'<small class="health-price-provider">'+(healthSource(p.source_url,p.source)||esc(p.source))+'</small>':'')+'</th><td>'+esc(p.price)+'</td></tr>'}).join('')};
+const healthPriceIcon=category=>{
+ const icons={
+  "Consultations & health checkups":'<path d="M4 3v6a5 5 0 0 0 10 0V3M2 3h4m6 0h4m-7 11v2a5 5 0 0 0 10 0v-3"/><circle cx="19" cy="10" r="2"/>',
+  "Imaging & ultrasound":'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5"/><path d="M8 12h8m-4-4v8"/>',
+  "Heart & laboratory tests":'<path d="M20.8 8.6c0 5.1-8.8 10.3-8.8 10.3S3.2 13.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/><path d="M4 12h4l2-3 3 6 2-3h5"/>',
+  "Digestive health & other tests":'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  "Dental services":'<circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M8 9h.01M16 9h.01"/>'
+ };
+ return '<svg class="price-category-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(Object.hasOwn(icons,category)?icons[category]:'<path d="M12 3v18M3 12h18"/>')+'</svg>';
+};
+const healthPriceCards=prices=>{
+ const groups=new Map(),sources=new Map();
+ for(const p of prices){
+  const cat=String(p.category||'Other services');
+  if(!groups.has(cat))groups.set(cat,[]);
+  groups.get(cat).push(p);
+  if(p.source){const key=safeExternal(p.source_url)||String(p.source);if(!sources.has(key))sources.set(key,{label:p.source,url:p.source_url});}
+ }
+ const cards=[...groups].map(([cat,rows])=>'<article class="health-price-card"><header class="health-price-card-heading">'+healthPriceIcon(cat)+'<h3>'+esc(cat)+'</h3></header><dl class="health-price-list">'+rows.map(p=>'<div class="health-price-row"><dt>'+esc(p.title)+(p.unit?'<small>'+esc(p.unit)+'</small>':'')+'</dt><dd>'+esc(p.price)+'</dd></div>').join('')+'</dl></article>').join('');
+ const refs=sources.size?'<div class="health-price-sources"><h3>Official price sources</h3><div>'+[...sources.values()].map(s=>healthSource(s.url,s.label)||'<span>'+esc(s.label)+'</span>').join(' <span class="price-source-separator" aria-hidden="true">·</span> ')+'</div></div>':'';
+ return '<div class="health-price-catalog">'+cards+'</div>'+refs;
+};
 const healthcareInfo=()=>{
  const a=C('service_health'),prices=Array.isArray(a.prices)?a.prices:[],hospitals=Array.isArray(a.hospitals)?a.hospitals:[];
- return '<section class="health-information" id="health-costs"><div class="eyebrow">COST GUIDE</div><h2>'+T('service_health','price_title')+'</h2><p>'+T('service_health','price_intro')+'</p><div class="health-price-table"><table><thead><tr><th scope="col">Medical service</th><th scope="col">Estimated price (USD)</th></tr></thead><tbody>'+healthPriceRows(prices)+'</tbody></table></div></section><section class="health-information health-directory" id="health-hospitals"><div class="eyebrow">MEDICAL INSTITUTIONS</div><h2>'+T('service_health','hospitals_title')+'</h2><p>'+T('service_health','hospitals_intro')+'</p><div class="health-hospital-grid">'+hospitals.map(h=>'<article class="health-hospital-card">'+(h.image?image(h.image,h.title):'')+'<div class="health-hospital-copy"><div class="eyebrow">'+esc(h.type)+'</div><h3>'+esc(h.title)+'</h3><p>'+esc(h.description)+'</p>'+healthSource(h.url,'Institution information')+'</div></article>').join('')+'</div><p class="health-note">'+T('service_health','hospitals_note')+'</p>'+healthSource(a.hospitals_source,'Shanghai official international medical directory')+'</section>';
+ return '<section class="health-information" id="health-costs"><div class="price-directory-heading"><div class="eyebrow">CLARITY · QUALITY · VALUE</div><h2>'+T('service_health','price_title')+'</h2><p>'+T('service_health','price_intro')+'</p><span class="price-directory-rule" aria-hidden="true"></span><div class="price-currency">ALL PRICES IN US DOLLARS</div></div>'+healthPriceCards(prices)+'</section><section class="health-information health-directory" id="health-hospitals"><div class="eyebrow">MEDICAL INSTITUTIONS</div><h2>'+T('service_health','hospitals_title')+'</h2><p>'+T('service_health','hospitals_intro')+'</p><div class="health-hospital-grid">'+hospitals.map(h=>'<article class="health-hospital-card">'+(h.image?image(h.image,h.title):'')+'<div class="health-hospital-copy"><div class="eyebrow">'+esc(h.type)+'</div><h3>'+esc(h.title)+'</h3><p>'+esc(h.description)+'</p>'+healthSource(h.url,'Institution information')+'</div></article>').join('')+'</div><p class="health-note">'+T('service_health','hospitals_note')+'</p>'+healthSource(a.hospitals_source,'Shanghai official international medical directory')+'</section>';
 };
 const conciergeIcons={
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 5-5"/>',

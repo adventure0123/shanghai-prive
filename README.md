@@ -100,3 +100,6 @@ Healthcare Experience now uses a wide editable image followed by six visible ico
 
 ## Official hospital price refresh
 Replaced the WakaChina-based estimates and footer reference with 24 factual, independently translated line items from Shanghai International Medical Center's published CPT fee schedule, Ruijin Hospital International Department's published checkup package, and Xinhua Hospital's standard public fee schedule. USD approximations use the 2026-12-25 official midpoint of 6.7004 CNY/USD, nearest whole USD (two decimals under $5). Public item fees are not international department packages or full visit totals. Each line retains its official source and fee basis; the intro explains exchange and additional charges. No clinical recommendations or booking functionality added.
+
+## Premium healthcare price catalogue
+Replaces the long price table with five navy-header, champagne-accent price cards. Single column on phones, two columns on desktop. All 25 original prices, per-item fee qualifiers, and CMS fields are unchanged. Official source links are deduplicated in a shared source footer; the original mapping remains in the CMS data. Healthcare service scope, directory and other pages are unchanged.

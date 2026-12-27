@@ -74,13 +74,13 @@ if(!window.SHANGHAI_CONTENT.home_hero.slides?.length){const hero=main.innerHTML.
 console.log('Bund-only default carousel passed');
 
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
-assert.ok(main.innerHTML.includes('health-price-table')&&main.innerHTML.includes('Estimated price (USD)')&&main.innerHTML.includes('health-hospital-grid'));
+assert.ok(main.innerHTML.includes('health-price-catalog')&&main.innerHTML.includes('ALL PRICES IN US DOLLARS')&&main.innerHTML.includes('health-hospital-grid'));
 assert.ok(main.innerHTML.includes('$45–$149')&&main.innerHTML.includes('Ruijin Hospital'));
 window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{prices:[{title:'Draft exam',unit:'Per visit',price:'$90'}],hospitals:[{title:'Draft institution',type:'Public',description:'Draft detail',url:'javascript:alert(1)',image:'images/uploads/draft.webp'}]}}});
 assert.ok(main.innerHTML.includes('Draft exam')&&main.innerHTML.includes('$90')&&main.innerHTML.includes('Draft institution')&&main.innerHTML.includes('images/uploads/draft.webp'));
 assert.ok(!main.innerHTML.includes('javascript:alert(1)'));
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});
-assert.ok(!main.innerHTML.includes('health-price-table')&&!main.innerHTML.includes('health-hospital-grid'));
+assert.ok(!main.innerHTML.includes('health-price-catalog')&&!main.innerHTML.includes('health-hospital-grid'));
 console.log('Healthcare USD pricing, independent directory, editable draft and safe link rendering passed');
 
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
@@ -98,8 +98,16 @@ console.log('Healthcare wide image, six visible cards, preserved guide links, in
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
 const costs=main.innerHTML.split('id="health-costs"')[1].split('id="health-hospitals"')[0];
 assert.ok(costs.includes('Shanghai International Medical Center')&&costs.includes('Ruijin Hospital')&&costs.includes('Xinhua Hospital'));
-assert.ok(costs.includes('MRI without contrast')&&costs.includes('health-price-category'));
+assert.ok(costs.includes('MRI without contrast')&&costs.includes('health-price-card-heading'));
 assert.ok(!costs.includes('WakaChina')&&!costs.includes('wakachina.com')&&!costs.includes('Price reference (2026)'));
 assert.equal(window.SHANGHAI_CONTENT.service_health.prices.length,25);
 assert.ok(costs.includes('Single-tooth dental implant')&&costs.includes('Up to $766')&&costs.includes('implant, crown materials and additional treatment excluded'));
-console.log('Expanded official hospital price guide with per-row source links passed');
+console.log('Expanded official hospital price catalogue with consolidated sources passed');
+
+const priceCards=costs.split('class="health-price-sources"')[0];
+assert.equal((priceCards.match(/class="health-price-card"/g)||[]).length,5);
+assert.equal((priceCards.match(/class="health-price-row"/g)||[]).length,25);
+assert.ok(!priceCards.includes('https://simc.aioclinic.com/'));
+assert.equal((costs.match(/https:\/\/simc\.aioclinic\.com\/zh-CN\/serviceGuide\/price/g)||[]).length,1);
+assert.ok(costs.includes('Official price sources'));
+console.log('Five price cards, 25 original prices and deduplicated footer sources passed');
