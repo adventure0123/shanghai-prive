@@ -131,6 +131,8 @@ const onRoute=()=>render(false);window.addEventListener('hashchange',onRoute);st
 function updateMobileNav(){
   const page=location.hash.slice(1).split('/')[0]||'home';
   const active=page==='home'?'#home':page==='insider'||page==='story'?'#insider':page==='contact'?'#contact':['health','travel','concierge','packages'].includes(page)?'#travel':'';
+  const primary=page==='story'?'#insider':'#'+page;
+  document.querySelectorAll('#primary-nav a').forEach(a=>{if(a.getAttribute('href')===primary)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.mobile-tabbar a').forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 (function setupMobileMenu(){

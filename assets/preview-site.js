@@ -3,7 +3,7 @@
 (function(){
  const publishedSections=window.SHANGHAI_CONTENT||{},publishedArticles=window.SHANGHAI_ARTICLES||[];
  let lastRoute='',lastFocus='';
- const allowedRoute=/^#(?:home(?:\/(?:hero|highlights|services|insider|featured|latest|packages|steps|cta|footer|service-(?:health|travel|concierge)|category-[0-5]))?|health|travel|concierge|packages|about|contact|faq|insider(?:\/[0-5])?|story\/[a-zA-Z0-9_%.-]+)$/;
+ const allowedRoute=/^#(?:home(?:\/(?:hero|highlights|services|insider|featured|latest|packages|steps|cta|footer|service-(?:health|travel|concierge)|category-[0-5]))?|health|travel|concierge|packages|about|contact|faq|privacy|insider(?:\/[0-5])?|story\/[a-zA-Z0-9_%.-]+)$/;
  function apply(payload){
    if(!payload||!allowedRoute.test(payload.route))return false;
    const route=payload.route,focus=typeof payload.focus==='string'?payload.focus:'';

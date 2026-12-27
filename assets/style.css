@@ -41,3 +41,32 @@ footer{background:#0a2131;color:#e2e6e9;padding:32px 6%}footer a:not(.logo){disp
 
 /* Premium price catalogue: compact, readable, source links consolidated. */
 .price-directory-heading{text-align:center;max-width:850px;margin:0 auto 28px}.price-directory-heading h2{margin:10px 0 14px}.price-directory-heading p{color:#596b76;font-size:14px;line-height:1.7;margin:0 auto 18px;max-width:760px}.price-directory-rule{display:block;width:48px;height:2px;background:#b99b69;margin:18px auto}.price-currency{font-size:11px;letter-spacing:1.6px;color:#795a2d;font-weight:600}.health-price-catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.health-price-card{background:#fff;border:1px solid #e4dccf;border-radius:8px;overflow:hidden;min-width:0}.health-price-card-heading{display:flex;align-items:center;gap:12px;background:#132d40;color:#fff;padding:16px 20px;position:static;box-shadow:none;border:0}.health-price-card-heading h3{font-family:Georgia,serif;font-size:clamp(19px,2vw,25px);font-weight:400;line-height:1.25;text-transform:none;color:#fff;margin:0}.price-category-icon{color:#d8bd8d;flex:none}.health-price-list{padding:0 16px;margin:0}.health-price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:12px;align-items:center;padding:16px 0}.health-price-row+.health-price-row{border-top:1px solid #e9e3d8}.health-price-row dt{font-size:15px;color:#132d40;line-height:1.45;overflow-wrap:anywhere}.health-price-row dt small{display:block;color:#596b76;font-size:11px;line-height:1.5;margin-top:4px}.health-price-row dd{color:#795a2d;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;margin:0;white-space:nowrap}.health-price-sources{border-top:1px solid #ded5c6;margin-top:24px;padding-top:16px;font-size:12px;color:#596b76;line-height:1.9}.health-price-sources h3{font-family:inherit;font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#795a2d;margin:0 0 8px}.health-price-sources .health-source{font-size:12px}.price-source-separator{margin:0 4px;color:#b99b69}@media(min-width:800px){.health-price-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}.health-price-card-heading{min-height:77px}.health-price-list{padding:0 22px}.health-price-row{padding:18px 0}.health-price-row dd{font-size:17px}}@media(max-width:360px){.health-price-row{grid-template-columns:minmax(0,1fr);gap:5px}.health-price-row dd{text-align:left}}
+
+
+/* Refined global navigation: quiet typography, champagne accents, real active state. */
+.site-header{background:#fffefa;border-bottom:1px solid #e7dfd2;padding:14px 5%;gap:8px 16px}
+.site-header>.logo{color:var(--navy);font-size:clamp(20px,4.6vw,26px);letter-spacing:2.1px;line-height:1.13;white-space:nowrap}
+.site-header>.logo .tag{font-size:8px;letter-spacing:1.25px;margin-top:6px;color:#677680;white-space:normal}
+.site-header .menu-toggle{border:1px solid #d9cdb9;background:transparent;border-radius:3px}
+.site-header nav a:not(.menu-inquire){position:relative;min-height:48px;color:var(--navy);font-family:Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:.025em;transition:color .16s ease,background .16s ease}
+.site-header nav a:not(.menu-inquire):hover,.site-header nav a[aria-current="page"]:not(.menu-inquire){color:#886637}
+.site-header nav a[aria-current="page"]:not(.menu-inquire){font-weight:600}
+.site-header nav a[aria-current="page"]:not(.menu-inquire)::after{content:"";position:absolute;width:3px;height:20px;left:0;top:50%;transform:translateY(-50%);background:#b99b69}
+.site-header .menu-inquire,.site-header .desktop-inquire{background:#132d40;color:#fffefa;border:1px solid #132d40;font-weight:600;letter-spacing:1.4px;border-radius:2px;gap:12px;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+.site-header .menu-inquire:hover,.site-header .desktop-inquire:hover{background:#fffefa;color:#132d40;border-color:#b99b69}
+@media(max-width:899px){.site-header nav.is-open{padding:8px 0 4px}.site-header nav a:not(.menu-inquire){padding:12px 12px}.site-header nav a[aria-current="page"]:not(.menu-inquire){background:#f6f2ea}}
+@media(min-width:900px){
+ .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:12px;padding:18px 5% 8px}
+ .site-header>.logo{grid-column:1;grid-row:1;justify-self:start;font-size:25px}
+ .site-header>.desktop-inquire{grid-column:2;grid-row:1;justify-self:end;min-height:42px;padding:10px 18px;font-size:11px}
+ .site-header nav,.site-header nav.is-open{grid-column:1/-1;grid-row:2;justify-content:center;align-items:center;flex-wrap:nowrap;gap:clamp(16px,2.2vw,30px);border-top:1px solid #eee8dd;padding:3px 0 0;width:100%}
+ .site-header nav a:not(.menu-inquire){font-size:12px;font-weight:500;white-space:nowrap;min-height:43px;padding:8px 0;letter-spacing:.07em;text-transform:uppercase}
+ .site-header nav a:not(.menu-inquire)::after{content:"";position:absolute;left:50%;top:auto;bottom:3px;width:0;height:2px;background:#b99b69;transform:translateX(-50%);transition:width .18s ease}
+ .site-header nav a:not(.menu-inquire):hover::after,.site-header nav a[aria-current="page"]:not(.menu-inquire)::after{width:100%;height:2px;left:50%;top:auto;transform:translateX(-50%)}
+}
+@media(min-width:1280px){
+ .site-header{grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(20px,2.6vw,44px);padding:21px 4%}
+ .site-header nav,.site-header nav.is-open{grid-column:2;grid-row:1;border:0;padding:0;gap:clamp(13px,1.35vw,24px)}
+ .site-header>.desktop-inquire{grid-column:3;grid-row:1}
+}
+@media(prefers-reduced-motion:reduce){.site-header nav a,.site-header nav a::after,.site-header .desktop-inquire,.site-header .menu-inquire{transition:none}}

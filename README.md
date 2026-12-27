@@ -103,3 +103,6 @@ Replaced the WakaChina-based estimates and footer reference with 24 factual, ind
 
 ## Premium healthcare price catalogue
 Replaces the long price table with five navy-header, champagne-accent price cards. Single column on phones, two columns on desktop. All 25 original prices, per-item fee qualifiers, and CMS fields are unchanged. Official source links are deduplicated in a shared source footer; the original mapping remains in the CMS data. Healthcare service scope, directory and other pages are unchanged.
+
+## Refined public navigation
+Retains the seven existing routes and names. Refines header typography, champagne underline on the current section, navy inquiry button, a two-tier tablet header and single-row wide-desktop navigation. Mobile drawer and quick navigation remain intact. Article pages highlight Shanghai Insider. Privacy & Terms is now accepted by the same-site preview route whitelist. Existing content and editing fields are unchanged; physical-device appearance remains to be checked.

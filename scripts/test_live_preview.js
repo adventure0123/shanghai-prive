@@ -118,3 +118,10 @@ window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#privacy'});
 assert.ok(main.innerHTML.includes('Non-clinical support is subject to availability and confirmation.'));
 assert.ok(main.innerHTML.includes('Medical advice, diagnosis and treatment remain the responsibility of licensed clinicians.'));
 console.log('Medical scope notice centralized in Privacy & Terms passed');
+
+assert.ok(!index.includes('href="#insider" class="textlink"'));
+assert.ok(index.includes('id="primary-nav"')&&index.includes('class="btn desktop-inquire"'));
+assert.ok(fs.readFileSync('dist/assets/site.js','utf8').includes("document.querySelectorAll('#primary-nav a')"));
+assert.ok(fs.readFileSync('dist/assets/style.css','utf8').includes('.site-header nav a[aria-current="page"]'));
+assert.equal(window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#privacy'}),true);
+console.log('Refined public navigation and Privacy & Terms preview route passed');
