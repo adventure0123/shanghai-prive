@@ -339,7 +339,15 @@ collections:
               - {label: "医院类型及所在区", name: type, widget: string}
               - {label: "机构介绍（英文）", name: description, widget: text}
               - {label: "官方信息链接（HTTPS）", name: url, widget: string}
-              - {label: "有授权的机构照片（可选）", name: image, widget: image, required: false, choose_url: false}
+              - {label: "有授权的机构照片（可选，优先显示）", name: image, widget: image, required: false, choose_url: false}
+              - {label: "大学或机构背景", name: affiliation, widget: string, required: false}
+              - {label: "公开语言服务", name: languages, widget: string, required: false}
+              - {label: "特色科室（英文）", name: specialties, widget: string, required: false}
+              - {label: "获授权的外部参考照片网址", name: reference_image, widget: string, required: false}
+              - {label: "参考照片拍摄年份与地点说明", name: photo_caption, widget: string, required: false}
+              - {label: "参考照片作者", name: photo_author, widget: string, required: false}
+              - {label: "参考照片原始来源", name: photo_source, widget: string, required: false}
+              - {label: "参考照片授权链接", name: photo_license, widget: string, required: false}
           - label: "医疗机构目录说明"
             name: hospitals_note
             widget: text

@@ -106,3 +106,6 @@ Replaces the long price table with five navy-header, champagne-accent price card
 
 ## Refined public navigation
 Retains the seven existing routes and names. Refines header typography, champagne underline on the current section, navy inquiry button, a two-tier tablet header and single-row wide-desktop navigation. Mobile drawer and quick navigation remain intact. Article pages highlight Shanghai Insider. Privacy & Terms is now accepted by the same-site preview route whitelist. Existing content and editing fields are unchanged; physical-device appearance remains to be checked.
+
+## Hospital editorial profiles
+Seven existing institution cards now feature affiliations, selected departments, published languages and official profile links. Four verified Creative Commons campus photos (Ruijin, Huashan, Zhongshan, Renji) include dates, author, source, license and crop notice, with no claim of brand ownership. The remaining three have clear photo-pending placeholders until reuse permission is confirmed; no generic or generated hospital photos. CMS can replace pictures and update the text and attribution. Source facts are based on Shanghai's international medical directory and Jiahui's international office. This remains an independent informational directory.

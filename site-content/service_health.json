@@ -256,60 +256,116 @@
       "source_url": "https://ybj.sh.gov.cn/qtwj/20230406/ad675d991c5847629d2b9e6f2d586610.html"
     }
   ],
-  "hospitals_title": "International Healthcare in Shanghai",
-  "hospitals_intro": "Explore public hospitals with international departments and international hospitals listed by Shanghai’s health authorities.",
+  "hospitals_title": "Inside Shanghai’s Hospitals",
+  "hospitals_intro": "An editorial introduction to public teaching hospitals and international hospitals, based on published information from Shanghai’s health authorities and the institutions themselves.",
   "hospitals": [
     {
       "title": "Ruijin Hospital",
       "type": "Public hospital · Huangpu",
-      "description": "International outpatient services, internal medicine, endocrinology and diagnostic departments.",
+      "description": "A university-affiliated general hospital with a broad range of medical departments and an international patient service listed by Shanghai’s health authority.",
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
-      "image": ""
+      "image": "",
+      "affiliation": "Shanghai Jiao Tong University School of Medicine",
+      "languages": "English",
+      "specialties": "General practice · Endocrinology · Radiology",
+      "reference_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/St._Marie_Hospital%2C_Shanghai.jpg/960px-St._Marie_Hospital%2C_Shanghai.jpg",
+      "photo_caption": "Historic campus building · 2014",
+      "photo_author": "Legolas1024",
+      "photo_source": "https://commons.wikimedia.org/wiki/File:St._Marie_Hospital,_Shanghai.jpg",
+      "photo_license": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "title": "Huashan Hospital",
       "type": "Public hospital · Jing’an",
-      "description": "International general practice, neurology, dermatology and a range of specialist departments.",
+      "description": "A teaching hospital affiliated with Fudan University, whose international service directory includes a wide range of specialist departments.",
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/e3bebde56c344efcbc3ca57e3a50e55a.html",
-      "image": ""
+      "image": "",
+      "affiliation": "Fudan University",
+      "languages": "English",
+      "specialties": "General practice · Neurology · Dermatology",
+      "reference_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Huashan_Hospital_Shanghai.JPG/1280px-Huashan_Hospital_Shanghai.JPG",
+      "photo_caption": "Historic Harvard Building · 2014",
+      "photo_author": "Livelikerw",
+      "photo_source": "https://commons.wikimedia.org/wiki/File:Huashan_Hospital_Shanghai.JPG",
+      "photo_license": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "title": "Zhongshan Hospital",
       "type": "Public hospital · Xuhui",
-      "description": "Fudan University-affiliated hospital with international outpatient services and multidisciplinary consultations.",
+      "description": "A comprehensive teaching hospital with multidisciplinary consultations and international outpatient services listed in the municipal directory.",
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/b2c233212540411bbda89575cbd5d608.html",
-      "image": ""
+      "image": "",
+      "affiliation": "Fudan University · Established 1937",
+      "languages": "English · French · Japanese",
+      "specialties": "Cardiology · Liver medicine · Respiratory medicine",
+      "reference_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Building_of_Shanghai_Zhongshan_Hospital.jpg/500px-Building_of_Shanghai_Zhongshan_Hospital.jpg",
+      "photo_caption": "Hospital outpatient building · 2018",
+      "photo_author": "そらみみ",
+      "photo_source": "https://commons.wikimedia.org/wiki/File:Building_of_Shanghai_Zhongshan_Hospital.jpg",
+      "photo_license": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "title": "Renji Hospital",
       "type": "Public hospital · Pudong",
-      "description": "International medical services and specialties including digestive medicine, rheumatology and cardiology.",
+      "description": "A historic university-affiliated institution with an international medical service in Pudong and a variety of specialist departments.",
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/6c9dd9ac9ce040888512a9a4006f0fa5.html",
-      "image": ""
+      "image": "",
+      "affiliation": "Shanghai Jiao Tong University · Established 1844",
+      "languages": "English · French · Japanese · German · Polish · Ukrainian · Russian",
+      "specialties": "Gastroenterology · Rheumatology · Cardiology",
+      "reference_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Renji_Hospital_Shanghai.JPG/960px-Renji_Hospital_Shanghai.JPG",
+      "photo_caption": "Hospital building · 2013 (not necessarily the Pudong campus)",
+      "photo_author": "Livelikerw",
+      "photo_source": "https://commons.wikimedia.org/wiki/File:Renji_Hospital_Shanghai.JPG",
+      "photo_license": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "title": "Shanghai Ninth People’s Hospital",
       "type": "Public hospital · Pudong",
-      "description": "Dental and oral medicine, orthodontics and ophthalmology departments.",
+      "description": "A comprehensive teaching hospital with an extensive range of dental and oral medicine specialties, including implant dentistry.",
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/74b0f65a930f4ca7950511f355f3f63b.html",
-      "image": ""
+      "image": "",
+      "affiliation": "Shanghai Jiao Tong University School of Medicine",
+      "languages": "English",
+      "specialties": "Oral medicine · Orthodontics · Implant dentistry",
+      "reference_image": "",
+      "photo_caption": "",
+      "photo_author": "",
+      "photo_source": "",
+      "photo_license": ""
     },
     {
       "title": "Jiahui International Hospital",
       "type": "International hospital · Xuhui",
-      "description": "Family medicine, health screening and multidisciplinary medical services; international patient office.",
+      "description": "An international hospital whose own international office describes multilingual assistance, health screening information and coordination of care.",
       "url": "https://www.jiahui.com/en/service/36",
-      "image": ""
+      "image": "",
+      "affiliation": "International patient office",
+      "languages": "Multilingual support",
+      "specialties": "Health screening · Orthopedics · General medical services",
+      "reference_image": "",
+      "photo_caption": "",
+      "photo_author": "",
+      "photo_source": "",
+      "photo_license": ""
     },
     {
       "title": "Shanghai United Family Hospital",
       "type": "International hospital · Pudong campus",
-      "description": "Family medicine, dentistry and orthopedics, with multilingual support listed for this campus.",
+      "description": "An international hospital with multiple clinical departments. The municipal directory lists outpatient and emergency services for its Pudong campus.",
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241011/513b1c4f71c64505b789efbb8fc9ef54.html",
-      "image": ""
+      "image": "",
+      "affiliation": "Pudong campus",
+      "languages": "English · French · Japanese · Korean",
+      "specialties": "Family medicine · Dentistry · Orthopedics",
+      "reference_image": "",
+      "photo_caption": "",
+      "photo_author": "",
+      "photo_source": "",
+      "photo_license": ""
     }
   ],
-  "hospitals_note": "Directory information only, not a ranking or partnership claim. Confirm the campus, language support, appointment availability and fees directly with the institution.",
+  "hospitals_note": "An independent editorial directory, not a hospital ranking or partnership list. Languages and specialties are listed by the institution or Shanghai’s health authorities; confirm current availability directly.",
   "hospitals_source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
   "concierge_eyebrow": "PERSONALIZED CARE & SUPPORT",
   "concierge_intro": "A more comfortable healthcare experience in Shanghai.",

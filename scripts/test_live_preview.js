@@ -125,3 +125,14 @@ assert.ok(fs.readFileSync('dist/assets/site.js','utf8').includes("document.query
 assert.ok(fs.readFileSync('dist/assets/style.css','utf8').includes('.site-header nav a[aria-current="page"]'));
 assert.equal(window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#privacy'}),true);
 console.log('Refined public navigation and Privacy & Terms preview route passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
+const hospitalPart=main.innerHTML.split('id="health-hospitals"')[1];
+assert.equal((hospitalPart.match(/class="health-hospital-card"/g)||[]).length,7);
+assert.equal((hospitalPart.match(/class="hospital-photo"/g)||[]).length,4);
+assert.equal((hospitalPart.match(/class="hospital-photo-pending"/g)||[]).length,3);
+assert.ok(hospitalPart.includes('Legolas1024')&&hospitalPart.includes('CC BY-SA 3.0')&&hospitalPart.includes('Published language support'));
+assert.ok(hospitalPart.includes('Implant dentistry')&&hospitalPart.includes('Official institution profile'));
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{hospitals:[{title:'Draft Hospital',type:'Public',description:'Draft text',image:'images/uploads/hospital.webp',reference_image:'https://example.org/unused.jpg',languages:'English',specialties:'General practice',url:'https://example.org/'}]}}});
+assert.ok(main.innerHTML.includes('images/uploads/hospital.webp')&&main.innerHTML.includes('General practice')&&!main.innerHTML.includes('example.org/unused.jpg'));
+console.log('Seven editorial profiles, four licensed photos, three honest photo placeholders and editable draft passed');
