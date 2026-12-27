@@ -82,3 +82,15 @@ assert.ok(!main.innerHTML.includes('javascript:alert(1)'));
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});
 assert.ok(!main.innerHTML.includes('health-price-table')&&!main.innerHTML.includes('health-hospital-grid'));
 console.log('Healthcare USD pricing, independent directory, editable draft and safe link rendering passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
+assert.ok(main.innerHTML.includes('Medical Concierge Services')&&main.innerHTML.includes('concierge-banner'));
+assert.equal((main.innerHTML.match(/class="concierge-card"/g)||[]).length,6);
+assert.ok(main.innerHTML.includes('Transportation')&&main.innerHTML.includes('#story/health-guide'));
+assert.ok(!main.innerHTML.includes('class="service-detail"'));
+assert.ok(main.innerHTML.indexOf('health-concierge')<main.innerHTML.indexOf('health-costs')&&main.innerHTML.indexOf('health-costs')<main.innerHTML.indexOf('health-hospitals'));
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{concierge_image:'images/uploads/draft-wide.webp',concierge_intro:'Draft section intro',items:[{title:'Draft service card',description:'Draft text',icon:'car',image:'',related_articles:[]}]}}});
+assert.ok(main.innerHTML.includes('images/uploads/draft-wide.webp')&&main.innerHTML.includes('Draft section intro')&&main.innerHTML.includes('Draft service card'));
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});
+assert.ok(main.innerHTML.includes('class="service-detail"')&&!main.innerHTML.includes('concierge-grid'));
+console.log('Healthcare wide image, six visible cards, preserved guide links, independent draft preview and other service pages passed');

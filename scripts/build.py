@@ -28,6 +28,7 @@ for file in sorted((ROOT/'site-content').glob('*.json')):
         if not isinstance(slides,list) or len(slides)>8 or any(not isinstance(x,dict) for x in slides): raise ValueError('Invalid hero carousel')
         d['slides']=[{'image':p} for x in slides if (p:=image_path(x.get('image')))]
     if file.stem=='service_health':
+        d['concierge_image']=image_path(d.get('concierge_image'))
         for field in ('prices','hospitals'):
             rows=d.get(field) or []
             if not isinstance(rows,list) or any(not isinstance(x,dict) for x in rows):
@@ -106,7 +107,7 @@ if '--dist' in sys.argv:
     if 'href="config.yml"' not in cms: raise ValueError('Missing CMS config link')
     cms=cms.replace('href="config.yml"',f'href="{config_name}"')
     for asset in ('sections.js','previews.js'):
-        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=345"')
+        cms=cms.replace(f'src="{asset}"',f'src="{asset}?v=346"')
     (admin/'cms.html').write_text(version_content(cms),encoding='utf-8')
     # All public admin URLs use one persistent workspace. The CMS is embedded separately.
     html=(admin/'index.html').read_text(encoding='utf-8')

@@ -94,3 +94,6 @@ Fourth default carousel image replaced with Daniel Lu's illuminated Lujiazui sky
 
 ## Healthcare cost and directory
 Adds two editable sections to Healthcare Experience, preserving the original service overview. USD reference figures are rounded from WakaChina's published 2026 indicative tariff, not hospital-verified quotes or Shanghai Privé prices. The directory is sourced from Shanghai's official medical directory and Jiahui's own international office. No partnership or medical recommendation is implied. CMS allows updates to prices, labels, source links and institution descriptions/images.
+
+## Healthcare concierge card layout
+Healthcare Experience now uses a wide editable image followed by six visible icon cards, the unchanged USD cost guide and independent hospital directory. The dedicated image falls back to the existing healthcare photo. Existing related articles remain linked; new CMS controls expose icons, introductory text, and the wide image. Non-clinical scope note is retained at the bottom. Travel and concierge service layouts are unchanged.

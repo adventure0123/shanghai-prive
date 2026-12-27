@@ -3,37 +3,49 @@
   "title": "Healthcare Experience",
   "intro": "Appointment coordination, professional interpretation and assistance navigating Shanghai’s healthcare system.",
   "image": "",
-  "section_title": "Designed Around You",
+  "section_title": "Medical Concierge Services",
   "items": [
     {
-      "title": "Appointment coordination",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "title": "Appointment Coordination",
+      "description": "Hospital appointment planning and information on visit schedules.",
+      "icon": "calendar",
       "image": "",
       "related_articles": [
         "health-guide"
       ]
     },
     {
-      "title": "Qualified medical interpretation",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "title": "Medical Interpretation",
+      "description": "Information on qualified medical interpretation resources.",
+      "icon": "languages",
       "image": "",
       "related_articles": []
     },
     {
-      "title": "Health checkup coordination",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "title": "Health Checkup Planning",
+      "description": "Health screening information and visit arrangements.",
+      "icon": "heart",
       "image": "",
       "related_articles": []
     },
     {
-      "title": "Non-clinical visit accompaniment",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "title": "Personal Accompaniment",
+      "description": "Non-clinical support throughout a hospital visit.",
+      "icon": "people",
       "image": "",
       "related_articles": []
     },
     {
-      "title": "Document organization",
-      "description": "Personalized administrative planning and coordination, subject to provider availability and confirmed service scope.",
+      "title": "Medical Documents",
+      "description": "Report organization and translation resources.",
+      "icon": "documents",
+      "image": "",
+      "related_articles": []
+    },
+    {
+      "title": "Transportation",
+      "description": "Hospital transportation planning and local travel information.",
+      "icon": "car",
       "image": "",
       "related_articles": []
     }
@@ -135,5 +147,9 @@
     }
   ],
   "hospitals_note": "Directory information only, not a ranking or partnership claim. Confirm the campus, language support, appointment availability and fees directly with the institution.",
-  "hospitals_source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+  "hospitals_source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+  "concierge_eyebrow": "PERSONALIZED CARE & SUPPORT",
+  "concierge_intro": "A more comfortable healthcare experience in Shanghai.",
+  "concierge_image": "",
+  "concierge_note": "Non-clinical support is subject to availability and confirmation. Medical advice, diagnosis and treatment remain the responsibility of licensed clinicians."
 }

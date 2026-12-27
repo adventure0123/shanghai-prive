@@ -239,11 +239,23 @@ collections:
             required: false
             choose_url: false
             hint: "留空保留原参考图；仅使用有权公开、不含私人信息的原创照片。"
+          - label: "医疗服务大图（独立于首页卡片，可选）"
+            name: concierge_image
+            widget: image
+            required: false
+            choose_url: false
+            hint: "留空沿用现有医疗服务照片；请仅上传有权公开的照片。"
+          - label: "服务卡片区域上方小字"
+            name: concierge_eyebrow
+            widget: string
+          - label: "服务卡片区域简介"
+            name: concierge_intro
+            widget: text
           - label: "独立页服务详情标题"
             name: section_title
             widget: string
             required: true
-          - label: "独立页可展开的服务项目"
+          - label: "医疗礼宾服务卡片（可新增及排序）"
             name: items
             widget: list
             min: 1
@@ -252,17 +264,29 @@ collections:
                 name: title
                 widget: string
                 required: true
-              - label: "展开后的说明"
+              - label: "卡片简介"
                 name: description
                 widget: text
                 required: true
-                hint: "展开后直接显示的英文文字；可写多段，段落间空一行。"
+                hint: "直接显示在卡片内，建议简短英文。"
+              - label: "卡片图标"
+                name: icon
+                widget: select
+                required: false
+                default: heart
+                options:
+                  - {label: "日历", value: calendar}
+                  - {label: "翻译", value: languages}
+                  - {label: "健康", value: heart}
+                  - {label: "陪同", value: people}
+                  - {label: "文件", value: documents}
+                  - {label: "交通", value: car}
               - label: "项目配图（可选）"
                 name: image
                 widget: image
                 required: false
                 choose_url: false
-                hint: "展开后文字下方显示。仅使用有权公开且不含私人或患者信息的图片。"
+                hint: "卡片简介下方显示。仅使用有权公开且不含私人或患者信息的图片。"
               - label: "关联文章（可多选）"
                 name: related_articles
                 widget: relation
@@ -272,7 +296,7 @@ collections:
                 value_field: '{{slug}}'
                 multiple: true
                 required: false
-                hint: "先在 04 原创文章中发布文章，再在此按标题搜索选择。官网展开后显示封面、标题、摘要，可点击进入完整文章。"
+                hint: "先在 04 原创文章中发布文章，再在此按标题搜索选择。官网卡片内显示相关文章链接，可点击进入完整文章。"
 
           - label: "首页卡片链接文字"
             name: card_button
@@ -282,6 +306,9 @@ collections:
             name: button
             widget: string
             required: true
+          - label: "页面底部医疗服务范围说明"
+            name: concierge_note
+            widget: text
           - label: "医疗费用标题"
             name: price_title
             widget: string
