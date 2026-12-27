@@ -27,7 +27,7 @@ window.registerStudioPreviews=function(){
      if(key==='image'||(name==='about'&&key==='vision_image')||(name==='service_health'&&key==='concierge_image'))out[key]=photo(v,asset);
      else if(name==='home_hero'&&key==='slides')out.slides=arr(v).map(item=>({image:photo(item?.image,asset)})).filter(item=>item.image);
      else if(name==='service_health'&&key==='prices')out.prices=arr(v).map(x=>({category:str(x?.category),title:str(x?.title),unit:str(x?.unit),price:str(x?.price),source:str(x?.source),source_url:str(x?.source_url)}));
-     else if(name==='service_health'&&key==='hospitals')out.hospitals=arr(v).map(x=>({...Object.fromEntries(['title','type','description','url','affiliation','languages','specialties','reference_image','photo_caption','photo_author','photo_source','photo_license'].map(k=>[k,str(x?.[k])])),image:photo(x?.image,asset)}));
+     else if(name==='service_health'&&key==='hospitals')out.hospitals=arr(v).map(x=>({...Object.fromEntries(['title','type','description','url','profile_url','photo_page','affiliation','languages','specialties','reference_image','photo_caption','photo_author','photo_source','photo_license'].map(k=>[k,str(x?.[k])])),image:photo(x?.image,asset)}));
      else if(key==='items')out.items=arr(v).map(item=>{const x={title:str(item?.title),description:str(item?.description)};if(name==='packages')x.price=str(item?.price);if(name==='service_health')x.icon=str(item?.icon);if(name.startsWith('service_')){x.image=photo(item?.image,asset);x.related_articles=arr(item?.related_articles).filter(i=>typeof i==='string');}return x});
      else if(typeof original[key]==='string'||(name==='about'&&['founder_title','founder_story','image_caption','section_title','body'].includes(key)))out[key]=str(v);
    }
