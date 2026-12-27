@@ -86,3 +86,6 @@ About 增加英文创立故事、可选照片及品牌愿景。全部可在独�
 
 ## V3.3.11 首页轮播
 首屏固定文案与按钮，四张已有参考图默认轮播，每六秒淡入淡出；支持上一张、下一张、圆点、暂停及减少动态效果。后台首页首屏可上传并排序自选轮播照片，沿用发布水印。默认外链参考图不代表原创，长期可用性未验证。
+
+## Homepage carousel reference update
+The first two defaults remain unchanged. The third and fourth now use Wikimedia Commons Bund photographs (Dllu, CC BY-SA 4.0; DvTor8303, CC0). Credits are in Privacy & Terms; the photographs remain third-party references and are not branded as original work. CMS custom slides remain unchanged.
