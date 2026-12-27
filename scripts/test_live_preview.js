@@ -129,22 +129,23 @@ console.log('Refined public navigation and Privacy & Terms preview route passed'
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
 const hospitalPart=main.innerHTML.split('id="health-hospitals"')[1];
 assert.equal((hospitalPart.match(/class="health-hospital-card"/g)||[]).length,7);
-assert.equal((hospitalPart.match(/class="hospital-photo"/g)||[]).length,4);
-assert.equal((hospitalPart.match(/class="hospital-photo-pending"/g)||[]).length,3);
+assert.equal((hospitalPart.match(/class="hospital-photo"/g)||[]).length,7);
+assert.equal((hospitalPart.match(/class="hospital-photo-pending"/g)||[]).length,0);
 assert.ok(!hospitalPart.includes('Legolas1024')&&!hospitalPart.includes('CC BY-SA 3.0')&&hospitalPart.includes('Published language support'));
 assert.ok(hospitalPart.includes('Implant dentistry')&&hospitalPart.includes('Visit official website'));
 window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{hospitals:[{title:'Draft Hospital',type:'Public',description:'Draft text',image:'images/uploads/hospital.webp',reference_image:'https://example.org/unused.jpg',languages:'English',specialties:'General practice',url:'https://example.org/'}]}}});
 assert.ok(main.innerHTML.includes('images/uploads/hospital.webp')&&main.innerHTML.includes('General practice')&&!main.innerHTML.includes('example.org/unused.jpg'));
-console.log('Seven editorial profiles, four licensed photos, three honest photo placeholders and editable draft passed');
+console.log('Seven editorial profiles and editable photo references passed');
 
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
 const directoryV2=main.innerHTML.split('id="health-hospitals"')[1];
 assert.ok(directoryV2.includes('Renji_East_Hospital.jpg')&&!directoryV2.includes('Renji_Hospital_Shanghai.JPG'));
 assert.equal((directoryV2.match(/Visit official website/g)||[]).length,7);
-assert.equal((directoryV2.match(/View hospital photos/g)||[]).length,3);
+assert.equal((directoryV2.match(/class="hospital-photo"/g)||[]).length,7);
+assert.ok(directoryV2.includes('27815fd29e4c479b990d7a595c84e3ce')&&directoryV2.includes('rwwxnLrDMn1oFnsMnJ.png')&&directoryV2.includes('a21346db034a40a18f19a1ddec743fb8'));
 assert.ok(directoryV2.includes('https://www.renji.com/en/')&&directoryV2.includes('https://www.jiahui.com/en'));
 assert.ok(directoryV2.includes('Photo credits')&&!directoryV2.includes('display cropped'));
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#privacy'});
 assert.ok(main.innerHTML.includes('Hospital photographs')&&main.innerHTML.includes('Legolas1024')&&main.innerHTML.includes('Baycrest - Wikipedia user - CC-BY-SA-2.5'));
 assert.ok(main.innerHTML.includes('https://creativecommons.org/licenses/by-sa/2.5/'));
-console.log('Direct hospital websites, clean images, licensed photo credits and three authentic photo-page links passed');
+console.log('Direct hospital websites, clean images, licensed photo credits and three official external photo references passed');

@@ -76,3 +76,5 @@ footer{background:#0a2131;color:#e2e6e9;padding:32px 6%}footer a:not(.logo){disp
 
 /* Keep campus cards clean; full image attribution is in Privacy & Terms. */
 .hospital-photo-pending{padding:18px}.hospital-photo-pending span{font:20px/1.25 Georgia,serif;max-width:90%;color:#132d40}.hospital-photo-pending .health-source{font-size:12px;margin-top:6px}.hospital-credit-separator{color:#b99b69;margin:0 5px}.hospital-credit-list{padding-left:20px;font-size:13px;color:#596b76;line-height:1.65}.hospital-credit-list li+li{margin-top:10px}.hospital-profile-link .health-source{font-size:13px;letter-spacing:.5px}.hospital-photo img[src*="Renji_East_Hospital"]{object-position:center 45%}
+
+.hospital-photo{position:relative;aspect-ratio:16/10}.hospital-photo img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}.hospital-photo-fallback{display:none}.hospital-photo.photo-unavailable{display:grid;place-items:center;background:#eee8dc}.hospital-photo.photo-unavailable img{display:none}.hospital-photo.photo-unavailable .hospital-photo-fallback{display:block;padding:16px;text-align:center}
