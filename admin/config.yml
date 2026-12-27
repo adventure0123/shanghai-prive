@@ -676,7 +676,7 @@ collections:
         label: "关于我们 · About"
         file: site-content/about.json
         format: json
-        description: "About 页面顶部及正文"
+        description: "创立故事、可选照片及品牌愿景"
         fields:
           - label: "页面顶部标题"
             name: title
@@ -684,13 +684,31 @@ collections:
             required: true
           - label: "页面顶部简介"
             name: intro
-            widget: string
+            widget: text
             required: true
-          - label: "正文标题"
+          - label: "创立故事标题"
+            name: founder_title
+            widget: string
+            required: false
+          - label: "创立故事（英文，可分段）"
+            name: founder_story
+            widget: text
+            required: false
+          - label: "创办人照片（可选）"
+            name: image
+            widget: image
+            required: false
+            choose_url: false
+            hint: "仅上传经本人同意公开的成年创办人照片或有权公开的品牌照片；公开仓库会保留历史。请勿上传未成年人、私人证件或包含敏感信息的照片。留空不显示照片。"
+          - label: "照片说明（可选）"
+            name: image_caption
+            widget: string
+            required: false
+          - label: "愿景标题"
             name: section_title
             widget: string
             required: true
-          - label: "英文正文"
+          - label: "愿景正文（英文，可分段）"
             name: body
             widget: text
             required: true

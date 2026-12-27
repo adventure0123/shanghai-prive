@@ -34,3 +34,14 @@ window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#story/'+encodeURIComponent(u
 assert.ok(main.innerHTML.includes('Unicode title'));
 console.log('Versioned published assets and Unicode article routes passed');
 for(const file of ['dist/index.html','dist/preview-site.html'])assert.ok(!fs.readFileSync(file,'utf8').includes('Non-commercial editorial prototype · Sample content only · No bookings or payments'),file+' must not display the global prototype banner');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
+const about=window.SHANGHAI_CONTENT.about;
+assert.ok(main.innerHTML.includes('about-vision'));
+if(about.founder_story)assert.ok(main.innerHTML.includes('about-story'));
+if(!about.image)assert.ok(!main.innerHTML.includes('class="about-portrait"'));
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#about',draft:{kind:'section',name:'about',fields:{founder_title:'Founder draft title',founder_story:'First paragraph\n\nSecond paragraph <test>',image:'images/uploads/draft.webp',image_caption:'Photo caption',section_title:'Vision draft'}}});
+assert.ok(main.innerHTML.includes('Founder draft title')&&main.innerHTML.includes('First paragraph</p><p>Second paragraph &lt;test&gt;')&&main.innerHTML.includes('images/uploads/draft.webp')&&main.innerHTML.includes('Vision draft'));
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
+assert.ok(!main.innerHTML.includes('Founder draft title'));
+console.log('About founder story, optional portrait, escaped paragraphs and live preview passed');
