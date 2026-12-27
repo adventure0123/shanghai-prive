@@ -91,3 +91,6 @@ About 增加英文创立故事、可选照片及品牌愿景。全部可在独�
 The first two defaults remain unchanged. The third and fourth now use Wikimedia Commons Bund photographs (Dllu, CC BY-SA 4.0; DvTor8303, CC0). Credits are in Privacy & Terms; the photographs remain third-party references and are not branded as original work. CMS custom slides remain unchanged.
 
 Fourth default carousel image replaced with Daniel Lu's illuminated Lujiazui skyline (CC BY-SA 4.0), displaying the Oriental Pearl Tower and Shanghai Tower. The preceding three defaults and custom slides remain unchanged; license credits updated. The external image URL was checked at selection time, but production display has not been visually tested.
+
+## Healthcare cost and directory
+Adds two editable sections to Healthcare Experience, preserving the original service overview. USD reference figures are rounded from WakaChina's published 2026 indicative tariff, not hospital-verified quotes or Shanghai Privé prices. The directory is sourced from Shanghai's official medical directory and Jiahui's own international office. No partnership or medical recommendation is implied. CMS allows updates to prices, labels, source links and institution descriptions/images.

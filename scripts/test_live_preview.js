@@ -72,3 +72,13 @@ console.log('Homepage carousel and editable slide list passed');
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#home'});
 if(!window.SHANGHAI_CONTENT.home_hero.slides?.length){const hero=main.innerHTML.split('class="hero-shade"')[0];assert.ok(hero.includes('Blue_hour_view_of_the_Bund')&&hero.includes('Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu'));assert.ok(!hero.includes('photo-1563245372-f21724e3856d'));}
 console.log('Bund-only default carousel passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
+assert.ok(main.innerHTML.includes('health-price-table')&&main.innerHTML.includes('Estimated price (USD)')&&main.innerHTML.includes('health-hospital-grid'));
+assert.ok(main.innerHTML.includes('$70–$115')&&main.innerHTML.includes('Ruijin Hospital'));
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{prices:[{title:'Draft exam',unit:'Per visit',price:'$90'}],hospitals:[{title:'Draft institution',type:'Public',description:'Draft detail',url:'javascript:alert(1)',image:'images/uploads/draft.webp'}]}}});
+assert.ok(main.innerHTML.includes('Draft exam')&&main.innerHTML.includes('$90')&&main.innerHTML.includes('Draft institution')&&main.innerHTML.includes('images/uploads/draft.webp'));
+assert.ok(!main.innerHTML.includes('javascript:alert(1)'));
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});
+assert.ok(!main.innerHTML.includes('health-price-table')&&!main.innerHTML.includes('health-hospital-grid'));
+console.log('Healthcare USD pricing, independent directory, editable draft and safe link rendering passed');

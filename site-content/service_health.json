@@ -39,5 +39,101 @@
     }
   ],
   "card_button": "DISCOVER MORE →",
-  "button": "REQUEST INFORMATION"
+  "button": "REQUEST INFORMATION",
+  "price_title": "Healthcare Costs & Transparent Pricing",
+  "price_intro": "Explore indicative prices for common healthcare visits and examinations in Shanghai.",
+  "prices": [
+    {
+      "title": "General doctor visit",
+      "unit": "Per visit",
+      "price": "$70–$115"
+    },
+    {
+      "title": "Specialist visit",
+      "unit": "Per visit",
+      "price": "$115–$215"
+    },
+    {
+      "title": "Basic health screening",
+      "unit": "Per package",
+      "price": "From $545"
+    },
+    {
+      "title": "Low-dose chest CT",
+      "unit": "Per scan",
+      "price": "$170–$260"
+    },
+    {
+      "title": "Echocardiography",
+      "unit": "Per examination",
+      "price": "$215–$285"
+    },
+    {
+      "title": "Dental exam and cleaning",
+      "unit": "Per session",
+      "price": "$85–$145"
+    },
+    {
+      "title": "Upper endoscopy and colonoscopy",
+      "unit": "Combined package",
+      "price": "$715–$1,000"
+    }
+  ],
+  "price_note": "Indicative USD estimates, rounded from WakaChina’s 2026 published reference for international departments of Shanghai tertiary public hospitals. These are not Shanghai Privé quotes or confirmed hospital tariffs. Actual fees, inclusions and exchange rates vary. Consult the hospital for a current quote; tests should be selected with a licensed clinician.",
+  "price_source": "https://wakachina.com/pages/china-medical-escort-service",
+  "hospitals_title": "International Healthcare in Shanghai",
+  "hospitals_intro": "Explore public hospitals with international departments and international hospitals listed by Shanghai’s health authorities.",
+  "hospitals": [
+    {
+      "title": "Ruijin Hospital",
+      "type": "Public hospital · Huangpu",
+      "description": "International outpatient services, internal medicine, endocrinology and diagnostic departments.",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
+      "image": ""
+    },
+    {
+      "title": "Huashan Hospital",
+      "type": "Public hospital · Jing’an",
+      "description": "International general practice, neurology, dermatology and a range of specialist departments.",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/e3bebde56c344efcbc3ca57e3a50e55a.html",
+      "image": ""
+    },
+    {
+      "title": "Zhongshan Hospital",
+      "type": "Public hospital · Xuhui",
+      "description": "Fudan University-affiliated hospital with international outpatient services and multidisciplinary consultations.",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/b2c233212540411bbda89575cbd5d608.html",
+      "image": ""
+    },
+    {
+      "title": "Renji Hospital",
+      "type": "Public hospital · Pudong",
+      "description": "International medical services and specialties including digestive medicine, rheumatology and cardiology.",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/6c9dd9ac9ce040888512a9a4006f0fa5.html",
+      "image": ""
+    },
+    {
+      "title": "Shanghai Ninth People’s Hospital",
+      "type": "Public hospital · Pudong",
+      "description": "Dental and oral medicine, orthodontics and ophthalmology departments.",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/74b0f65a930f4ca7950511f355f3f63b.html",
+      "image": ""
+    },
+    {
+      "title": "Jiahui International Hospital",
+      "type": "International hospital · Xuhui",
+      "description": "Family medicine, health screening and multidisciplinary medical services; international patient office.",
+      "url": "https://www.jiahui.com/en/service/36",
+      "image": ""
+    },
+    {
+      "title": "Shanghai United Family Hospital",
+      "type": "International hospital · Pudong campus",
+      "description": "Family medicine, dentistry and orthopedics, with multilingual support listed for this campus.",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241011/513b1c4f71c64505b789efbb8fc9ef54.html",
+      "image": ""
+    }
+  ],
+  "hospitals_note": "Directory information only, not a ranking or partnership claim. Confirm the campus, language support, appointment availability and fees directly with the institution.",
+  "hospitals_source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
 }

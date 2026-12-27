@@ -282,6 +282,46 @@ collections:
             name: button
             widget: string
             required: true
+          - label: "医疗费用标题"
+            name: price_title
+            widget: string
+          - label: "医疗费用简介"
+            name: price_intro
+            widget: text
+          - label: "常规医疗项目及参考美元价格"
+            name: prices
+            widget: list
+            fields:
+              - {label: "项目英文名称", name: title, widget: string}
+              - {label: "计费单位", name: unit, widget: string}
+              - {label: "美元参考价（USD）", name: price, widget: string}
+          - label: "价格参考口径及说明"
+            name: price_note
+            widget: text
+          - label: "价格来源链接（HTTPS）"
+            name: price_source
+            widget: string
+          - label: "国际医疗机构标题"
+            name: hospitals_title
+            widget: string
+          - label: "国际医疗机构简介"
+            name: hospitals_intro
+            widget: text
+          - label: "医疗机构目录"
+            name: hospitals
+            widget: list
+            fields:
+              - {label: "机构英文名称", name: title, widget: string}
+              - {label: "医院类型及所在区", name: type, widget: string}
+              - {label: "机构介绍（英文）", name: description, widget: text}
+              - {label: "官方信息链接（HTTPS）", name: url, widget: string}
+              - {label: "有授权的机构照片（可选）", name: image, widget: image, required: false, choose_url: false}
+          - label: "医疗机构目录说明"
+            name: hospitals_note
+            widget: text
+          - label: "上海官方目录链接（HTTPS）"
+            name: hospitals_source
+            widget: string
       - name: service_travel
         label: "上海旅游 · 首页卡片及独立页"
         file: site-content/service_travel.json
