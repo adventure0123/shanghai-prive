@@ -699,7 +699,7 @@ collections:
             widget: image
             required: false
             choose_url: false
-            hint: "仅上传经本人同意公开的成年创办人照片或有权公开的品牌照片；公开仓库会保留历史。请勿上传未成年人、私人证件或包含敏感信息的照片。留空不显示照片。"
+            hint: "仅上传经本人同意公开的成年创办人照片或有权公开的品牌照片；公开仓库会保留历史。请勿上传未成年人、私人证件或包含敏感信息的照片。留空显示英文照片预留位。"
           - label: "照片说明（可选）"
             name: image_caption
             widget: string
@@ -712,6 +712,12 @@ collections:
             name: body
             widget: text
             required: true
+          - label: "愿景下方横幅照片（可选）"
+            name: vision_image
+            widget: image
+            required: false
+            choose_url: false
+            hint: "留空使用上海城市参考图；建议上传有公开授权的横幅照片，发布时自动添加品牌水印。"
       - name: contact
         label: "联系我们 · Contact"
         file: site-content/contact.json

@@ -39,9 +39,16 @@ window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
 const about=window.SHANGHAI_CONTENT.about;
 assert.ok(main.innerHTML.includes('about-vision'));
 if(about.founder_story)assert.ok(main.innerHTML.includes('about-story'));
-if(!about.image)assert.ok(!main.innerHTML.includes('class="about-portrait"'));
+if(!about.image)assert.ok(main.innerHTML.includes('about-portrait-placeholder'));
+assert.ok(main.innerHTML.includes('about-vision-photo'));
 window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#about',draft:{kind:'section',name:'about',fields:{founder_title:'Founder draft title',founder_story:'First paragraph\n\nSecond paragraph <test>',image:'images/uploads/draft.webp',image_caption:'Photo caption',section_title:'Vision draft'}}});
 assert.ok(main.innerHTML.includes('Founder draft title')&&main.innerHTML.includes('First paragraph</p><p>Second paragraph &lt;test&gt;')&&main.innerHTML.includes('images/uploads/draft.webp')&&main.innerHTML.includes('Vision draft'));
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
 assert.ok(!main.innerHTML.includes('Founder draft title'));
 console.log('About founder story, optional portrait, escaped paragraphs and live preview passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#about',draft:{kind:'section',name:'about',fields:{image:'images/uploads/portrait.webp',vision_image:'images/uploads/skyline.webp'}}});
+assert.ok(main.innerHTML.includes('images/uploads/portrait.webp')&&main.innerHTML.includes('images/uploads/skyline.webp')&&!main.innerHTML.includes('about-portrait-placeholder'));
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#about'});
+assert.ok(main.innerHTML.includes('about-vision-photo'));
+console.log('Persistent portrait slot, editable wide vision photo and shared preview passed');

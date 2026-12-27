@@ -26,7 +26,7 @@
  }
  const entry=(group,name)=>normalize('/collections/'+group+'/entries/'+encodeURIComponent(name));
  const collection=group=>normalize('/collections/'+group);
- const cmsURL=route=>{const r=normalize(route);return r&&!r.startsWith('/topics/')?'cms.html?v=338&target='+encodeURIComponent(r)+'#'+r:null};
+ const cmsURL=route=>{const r=normalize(route);return r&&!r.startsWith('/topics/')?'cms.html?v=340&target='+encodeURIComponent(r)+'#'+r:null};
  const shouldRestore=(target,current,ready,interacted,finished)=>Boolean(target&&ready&&!interacted&&!finished&&target!==current&&(current===null||current==='/collections/homepage'));
  const isEntryRoute=route=>typeof route==='string'&&(/^\/collections\/[^/]+\/entries\/[^/]+$/.test(route)||/^\/collections\/articles\/new(?:\?|$)/.test(route));
  const isCMSRoute=route=>Boolean(normalize(route)&&!normalize(route).startsWith('/topics/'));

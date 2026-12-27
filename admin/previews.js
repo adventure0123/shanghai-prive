@@ -20,11 +20,11 @@ window.registerStudioPreviews=function(){
  function sectionDraft(name,data,asset){
    const original=published[name]||{},out={};
    // Only fields already supported by the public section schema are passed through.
-   const keys=name==='about'?new Set([...Object.keys(original),'founder_title','founder_story','image','image_caption','section_title','body']):Object.keys(original);
+   const keys=name==='about'?new Set([...Object.keys(original),'founder_title','founder_story','image','image_caption','section_title','body','vision_image']):Object.keys(original);
    for(const key of keys){
      if(!Object.hasOwn(data,key))continue;
      const v=data[key];
-     if(key==='image')out.image=photo(v,asset);
+     if(key==='image'||(name==='about'&&key==='vision_image'))out[key]=photo(v,asset);
      else if(key==='items')out.items=arr(v).map(item=>{const x={title:str(item?.title),description:str(item?.description)};if(name==='packages')x.price=str(item?.price);if(name.startsWith('service_')){x.image=photo(item?.image,asset);x.related_articles=arr(item?.related_articles).filter(i=>typeof i==='string');}return x});
      else if(typeof original[key]==='string'||(name==='about'&&['founder_title','founder_story','image_caption','section_title','body'].includes(key)))out[key]=str(v);
    }
@@ -80,8 +80,8 @@ window.registerStudioPreviews=function(){
          this.state.mode==='published'&&!publishedExists?H('p',{},'此文章尚未发布，官网目前没有这篇文章。下方显示现有栏目。'):null,
          this.state.error?H('p',{role:'alert'},'预览暂时无法同步；请使用下方重新加载按钮。'):null,
          H('p',{},'与官网共用页面代码、样式、图片和数据。当前已发布模式不显示未发布的修改。')),
-       H('div',{className:'live-viewport'},H('iframe',{title:'与官网同源的实时页面预览',src:new URL('preview-site.html?v=338',root).href,style:{width:frameWidth},ref:el=>{this.frame=el},onLoad:()=>this.sync()})),
-       button('重新加载预览',false,()=>{if(this.frame)this.frame.src=new URL('preview-site.html?v=338',root).href+'&reload='+Date.now();this.setState({error:false})}));
+       H('div',{className:'live-viewport'},H('iframe',{title:'与官网同源的实时页面预览',src:new URL('preview-site.html?v=340',root).href,style:{width:frameWidth},ref:el=>{this.frame=el},onLoad:()=>this.sync()})),
+       button('重新加载预览',false,()=>{if(this.frame)this.frame.src=new URL('preview-site.html?v=340',root).href+'&reload='+Date.now();this.setState({error:false})}));
    }
  });
  specs.forEach(s=>cms.registerPreviewTemplate(s.name,makePreview(s)));
