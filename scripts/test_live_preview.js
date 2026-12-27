@@ -70,5 +70,5 @@ assert.equal((main.innerHTML.match(/class="hero-slide/g)||[]).length,2);
 console.log('Homepage carousel and editable slide list passed');
 
 window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#home'});
-if(!window.SHANGHAI_CONTENT.home_hero.slides?.length){const hero=main.innerHTML.split('class="hero-shade"')[0];assert.ok(hero.includes('Blue_hour_view_of_the_Bund')&&hero.includes('Shanghai_Bund_at_night_20260417'));assert.ok(!hero.includes('photo-1563245372-f21724e3856d'));}
+if(!window.SHANGHAI_CONTENT.home_hero.slides?.length){const hero=main.innerHTML.split('class="hero-shade"')[0];assert.ok(hero.includes('Blue_hour_view_of_the_Bund')&&hero.includes('Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu'));assert.ok(!hero.includes('photo-1563245372-f21724e3856d'));}
 console.log('Bund-only default carousel passed');

@@ -89,3 +89,5 @@ About 增加英文创立故事、可选照片及品牌愿景。全部可在独�
 
 ## Homepage carousel reference update
 The first two defaults remain unchanged. The third and fourth now use Wikimedia Commons Bund photographs (Dllu, CC BY-SA 4.0; DvTor8303, CC0). Credits are in Privacy & Terms; the photographs remain third-party references and are not branded as original work. CMS custom slides remain unchanged.
+
+Fourth default carousel image replaced with Daniel Lu's illuminated Lujiazui skyline (CC BY-SA 4.0), displaying the Oriental Pearl Tower and Shanghai Tower. The preceding three defaults and custom slides remain unchanged; license credits updated. The external image URL was checked at selection time, but production display has not been visually tested.
