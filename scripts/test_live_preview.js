@@ -149,3 +149,13 @@ window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#privacy'});
 assert.ok(main.innerHTML.includes('Hospital photographs')&&main.innerHTML.includes('Legolas1024')&&main.innerHTML.includes('Baycrest - Wikipedia user - CC-BY-SA-2.5'));
 assert.ok(main.innerHTML.includes('https://creativecommons.org/licenses/by-sa/2.5/'));
 console.log('Direct hospital websites, clean images, licensed photo credits and three official external photo references passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
+assert.ok(main.innerHTML.indexOf('id="health-hospitals"')<main.innerHTML.indexOf('id="health-faq"'));
+assert.equal((main.innerHTML.match(/class="health-faq-item"/g)||[]).length,8);
+assert.ok(main.innerHTML.includes('Are the prices on this website final hospital quotes?')&&main.innerHTML.includes('Are the hospitals listed here Shanghai Privé partners?'));
+window.SHANGHAI_PREVIEW.apply({mode:'draft',route:'#health',draft:{kind:'section',name:'service_health',fields:{faq_title:'Draft FAQ',health_faq:[{question:'Draft question <script>',answer:'Draft answer',source:'javascript:alert(1)'}]}}});
+assert.ok(main.innerHTML.includes('Draft FAQ')&&main.innerHTML.includes('Draft question &lt;script&gt;')&&main.innerHTML.includes('Draft answer')&&!main.innerHTML.includes('javascript:alert(1)'));
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#travel'});
+assert.ok(!main.innerHTML.includes('id="health-faq"'));
+console.log('Independent editable Healthcare FAQ, escaped draft text and safe links passed');

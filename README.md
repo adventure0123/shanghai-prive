@@ -115,3 +115,6 @@ All seven cards now link directly to hospital websites, retaining government pro
 
 ## Complete hospital image references
 The three previously empty hospital cards now link directly to their official published image URLs, verified by opening the images at selection time. Jiahui uses its own website; the Ninth and United Family use Shanghai's municipal portal because the Ninth hospital website was inaccessible and United Family's accessible campus profile contained no suitable campus photograph. Files are not copied into the repository or watermarked; attribution remains in Privacy & Terms, with explicit indication that reuse permission has not been independently confirmed. The browser displays an official photo-page fallback when an external image fails. Remote availability is not guaranteed.
+
+## Healthcare FAQ
+An eight-question, editable Healthcare-only accordion follows the hospital directory and precedes the existing CTA. It focuses on provider differences, price scope, language, insurance, records, independent directory status and the preview's current service boundaries. Uses municipal and CDC references; no new promotional Shanghai overview, US savings comparison, booking or payment features. The global FAQ remains unchanged.

@@ -356,6 +356,20 @@ collections:
           - label: "上海官方目录链接（HTTPS）"
             name: hospitals_source
             widget: string
+          - label: "医疗常见问题标题"
+            name: faq_title
+            widget: string
+          - label: "医疗常见问题简介"
+            name: faq_intro
+            widget: text
+          - label: "医疗常见问题 FAQ"
+            name: health_faq
+            widget: list
+            fields:
+              - {label: "问题（英文）", name: question, widget: string}
+              - {label: "回答（英文）", name: answer, widget: text}
+              - {label: "参考资料链接（可选，HTTPS）", name: source, widget: string, required: false}
+              - {label: "参考链接名称（可选）", name: source_label, widget: string, required: false}
       - name: service_travel
         label: "上海旅游 · 首页卡片及独立页"
         file: site-content/service_travel.json
