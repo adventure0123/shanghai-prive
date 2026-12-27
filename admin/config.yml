@@ -306,7 +306,7 @@ collections:
             name: button
             widget: string
             required: true
-          - label: "页面底部医疗服务范围说明"
+          - label: "医疗服务范围说明（显示于 Privacy & Terms）"
             name: concierge_note
             widget: text
           - label: "医疗费用标题"

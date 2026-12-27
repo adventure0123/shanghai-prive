@@ -111,3 +111,10 @@ assert.ok(!priceCards.includes('https://simc.aioclinic.com/'));
 assert.equal((costs.match(/https:\/\/simc\.aioclinic\.com\/zh-CN\/serviceGuide\/price/g)||[]).length,1);
 assert.ok(costs.includes('Official price sources'));
 console.log('Five price cards, 25 original prices and deduplicated footer sources passed');
+
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#health'});
+assert.ok(!main.innerHTML.includes('Non-clinical support is subject to availability and confirmation.'));
+window.SHANGHAI_PREVIEW.apply({mode:'published',route:'#privacy'});
+assert.ok(main.innerHTML.includes('Non-clinical support is subject to availability and confirmation.'));
+assert.ok(main.innerHTML.includes('Medical advice, diagnosis and treatment remain the responsibility of licensed clinicians.'));
+console.log('Medical scope notice centralized in Privacy & Terms passed');
